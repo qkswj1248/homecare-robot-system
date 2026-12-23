@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!-- 비교 실험용 가림 상자 (책장과 같은 크기 0.475 x 0.06 x 0.16). Gazebo 기본 재질을 써서 카메라에 확실히 그려지게 -->
+<sdf version="1.6">
+  <model name="occluder">
+    <static>true</static>
+    <link name="link">
+      <collision name="c"><geometry><box><size>0.475 0.06 0.16</size></box></geometry></collision>
+      <visual name="v">
+        <geometry><box><size>0.475 0.06 0.16</size></box></geometry>
+        <material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Wood</name></script></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

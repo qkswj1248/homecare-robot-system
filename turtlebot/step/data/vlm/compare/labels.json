@@ -1,0 +1,632 @@
+{
+ "fallen_lying_side_th0_d0.4_none.jpg": {
+  "pose": "lying_side",
+  "theta": 0,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th0_d0.7_none.jpg": {
+  "pose": "lying_side",
+  "theta": 0,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th0_d1.0_none.jpg": {
+  "pose": "lying_side",
+  "theta": 0,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th45_d0.4_none.jpg": {
+  "pose": "lying_side",
+  "theta": 45,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th45_d0.7_none.jpg": {
+  "pose": "lying_side",
+  "theta": 45,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th45_d1.0_none.jpg": {
+  "pose": "lying_side",
+  "theta": 45,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th90_d0.4_none.jpg": {
+  "pose": "lying_side",
+  "theta": 90,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th90_d0.7_none.jpg": {
+  "pose": "lying_side",
+  "theta": 90,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th90_d1.0_none.jpg": {
+  "pose": "lying_side",
+  "theta": 90,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th135_d0.4_none.jpg": {
+  "pose": "lying_side",
+  "theta": 135,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th135_d0.7_none.jpg": {
+  "pose": "lying_side",
+  "theta": 135,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th135_d1.0_none.jpg": {
+  "pose": "lying_side",
+  "theta": 135,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th180_d0.4_none.jpg": {
+  "pose": "lying_side",
+  "theta": 180,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th180_d0.7_none.jpg": {
+  "pose": "lying_side",
+  "theta": 180,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th180_d1.0_none.jpg": {
+  "pose": "lying_side",
+  "theta": 180,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th0_d0.4_none.jpg": {
+  "pose": "lying_back",
+  "theta": 0,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th0_d0.7_none.jpg": {
+  "pose": "lying_back",
+  "theta": 0,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th0_d1.0_none.jpg": {
+  "pose": "lying_back",
+  "theta": 0,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th45_d0.4_none.jpg": {
+  "pose": "lying_back",
+  "theta": 45,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th45_d0.7_none.jpg": {
+  "pose": "lying_back",
+  "theta": 45,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th45_d1.0_none.jpg": {
+  "pose": "lying_back",
+  "theta": 45,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th90_d0.4_none.jpg": {
+  "pose": "lying_back",
+  "theta": 90,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th90_d0.7_none.jpg": {
+  "pose": "lying_back",
+  "theta": 90,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th90_d1.0_none.jpg": {
+  "pose": "lying_back",
+  "theta": 90,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th135_d0.4_none.jpg": {
+  "pose": "lying_back",
+  "theta": 135,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th135_d0.7_none.jpg": {
+  "pose": "lying_back",
+  "theta": 135,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th135_d1.0_none.jpg": {
+  "pose": "lying_back",
+  "theta": 135,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th180_d0.4_none.jpg": {
+  "pose": "lying_back",
+  "theta": 180,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th180_d0.7_none.jpg": {
+  "pose": "lying_back",
+  "theta": 180,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th180_d1.0_none.jpg": {
+  "pose": "lying_back",
+  "theta": 180,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th0_d0.4_none.jpg": {
+  "pose": "lying_front",
+  "theta": 0,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th0_d0.7_none.jpg": {
+  "pose": "lying_front",
+  "theta": 0,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th0_d1.0_none.jpg": {
+  "pose": "lying_front",
+  "theta": 0,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th45_d0.4_none.jpg": {
+  "pose": "lying_front",
+  "theta": 45,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th45_d0.7_none.jpg": {
+  "pose": "lying_front",
+  "theta": 45,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th45_d1.0_none.jpg": {
+  "pose": "lying_front",
+  "theta": 45,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th90_d0.4_none.jpg": {
+  "pose": "lying_front",
+  "theta": 90,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th90_d0.7_none.jpg": {
+  "pose": "lying_front",
+  "theta": 90,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th90_d1.0_none.jpg": {
+  "pose": "lying_front",
+  "theta": 90,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th135_d0.4_none.jpg": {
+  "pose": "lying_front",
+  "theta": 135,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th135_d0.7_none.jpg": {
+  "pose": "lying_front",
+  "theta": 135,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th135_d1.0_none.jpg": {
+  "pose": "lying_front",
+  "theta": 135,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th180_d0.4_none.jpg": {
+  "pose": "lying_front",
+  "theta": 180,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th180_d0.7_none.jpg": {
+  "pose": "lying_front",
+  "theta": 180,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th180_d1.0_none.jpg": {
+  "pose": "lying_front",
+  "theta": 180,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th90_d0.5_half_head.jpg": {
+  "pose": "lying_side",
+  "theta": 90,
+  "d": 0.5,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th90_d0.5_half_feet.jpg": {
+  "pose": "lying_side",
+  "theta": 90,
+  "d": 0.5,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th90_d0.8_half_head.jpg": {
+  "pose": "lying_side",
+  "theta": 90,
+  "d": 0.8,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th90_d0.8_half_feet.jpg": {
+  "pose": "lying_side",
+  "theta": 90,
+  "d": 0.8,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th45_d0.5_half_head.jpg": {
+  "pose": "lying_side",
+  "theta": 45,
+  "d": 0.5,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th45_d0.5_half_feet.jpg": {
+  "pose": "lying_side",
+  "theta": 45,
+  "d": 0.5,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th45_d0.8_half_head.jpg": {
+  "pose": "lying_side",
+  "theta": 45,
+  "d": 0.8,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th45_d0.8_half_feet.jpg": {
+  "pose": "lying_side",
+  "theta": 45,
+  "d": 0.8,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th90_d0.5_half_head.jpg": {
+  "pose": "lying_back",
+  "theta": 90,
+  "d": 0.5,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th90_d0.5_half_feet.jpg": {
+  "pose": "lying_back",
+  "theta": 90,
+  "d": 0.5,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th90_d0.8_half_head.jpg": {
+  "pose": "lying_back",
+  "theta": 90,
+  "d": 0.8,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th90_d0.8_half_feet.jpg": {
+  "pose": "lying_back",
+  "theta": 90,
+  "d": 0.8,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th45_d0.5_half_head.jpg": {
+  "pose": "lying_back",
+  "theta": 45,
+  "d": 0.5,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th45_d0.5_half_feet.jpg": {
+  "pose": "lying_back",
+  "theta": 45,
+  "d": 0.5,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th45_d0.8_half_head.jpg": {
+  "pose": "lying_back",
+  "theta": 45,
+  "d": 0.8,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th45_d0.8_half_feet.jpg": {
+  "pose": "lying_back",
+  "theta": 45,
+  "d": 0.8,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th90_d0.5_half_head.jpg": {
+  "pose": "lying_front",
+  "theta": 90,
+  "d": 0.5,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th90_d0.5_half_feet.jpg": {
+  "pose": "lying_front",
+  "theta": 90,
+  "d": 0.5,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th90_d0.8_half_head.jpg": {
+  "pose": "lying_front",
+  "theta": 90,
+  "d": 0.8,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th90_d0.8_half_feet.jpg": {
+  "pose": "lying_front",
+  "theta": 90,
+  "d": 0.8,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th45_d0.5_half_head.jpg": {
+  "pose": "lying_front",
+  "theta": 45,
+  "d": 0.5,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th45_d0.5_half_feet.jpg": {
+  "pose": "lying_front",
+  "theta": 45,
+  "d": 0.5,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th45_d0.8_half_head.jpg": {
+  "pose": "lying_front",
+  "theta": 45,
+  "d": 0.8,
+  "occl": "half_head",
+  "gt": "fallen"
+ },
+ "fallen_lying_front_th45_d0.8_half_feet.jpg": {
+  "pose": "lying_front",
+  "theta": 45,
+  "d": 0.8,
+  "occl": "half_feet",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th90_d0.5_full.jpg": {
+  "pose": "lying_side",
+  "theta": 90,
+  "d": 0.5,
+  "occl": "full",
+  "gt": "fallen"
+ },
+ "fallen_lying_side_th90_d0.8_full.jpg": {
+  "pose": "lying_side",
+  "theta": 90,
+  "d": 0.8,
+  "occl": "full",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th90_d0.5_full.jpg": {
+  "pose": "lying_back",
+  "theta": 90,
+  "d": 0.5,
+  "occl": "full",
+  "gt": "fallen"
+ },
+ "fallen_lying_back_th90_d0.8_full.jpg": {
+  "pose": "lying_back",
+  "theta": 90,
+  "d": 0.8,
+  "occl": "full",
+  "gt": "fallen"
+ },
+ "not_fallen_standing_th0_d0.4_none.jpg": {
+  "pose": "standing",
+  "theta": 0,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th0_d0.7_none.jpg": {
+  "pose": "standing",
+  "theta": 0,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th0_d1.0_none.jpg": {
+  "pose": "standing",
+  "theta": 0,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th90_d0.4_none.jpg": {
+  "pose": "standing",
+  "theta": 90,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th90_d0.7_none.jpg": {
+  "pose": "standing",
+  "theta": 90,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th90_d1.0_none.jpg": {
+  "pose": "standing",
+  "theta": 90,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th180_d0.4_none.jpg": {
+  "pose": "standing",
+  "theta": 180,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th180_d0.7_none.jpg": {
+  "pose": "standing",
+  "theta": 180,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th180_d1.0_none.jpg": {
+  "pose": "standing",
+  "theta": 180,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th270_d0.4_none.jpg": {
+  "pose": "standing",
+  "theta": 270,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th270_d0.7_none.jpg": {
+  "pose": "standing",
+  "theta": 270,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_standing_th270_d1.0_none.jpg": {
+  "pose": "standing",
+  "theta": 270,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_empty_th0_d0.4_none.jpg": {
+  "pose": null,
+  "theta": 0,
+  "d": 0.4,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_empty_th0_d0.7_none.jpg": {
+  "pose": null,
+  "theta": 0,
+  "d": 0.7,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_empty_th0_d1.0_none.jpg": {
+  "pose": null,
+  "theta": 0,
+  "d": 1.0,
+  "occl": "none",
+  "gt": "not_fallen"
+ },
+ "not_fallen_empty_th0_d0.5_full.jpg": {
+  "pose": null,
+  "theta": 0,
+  "d": 0.5,
+  "occl": "full",
+  "gt": "not_fallen"
+ },
+ "not_fallen_empty_th0_d0.8_full.jpg": {
+  "pose": null,
+  "theta": 0,
+  "d": 0.8,
+  "occl": "full",
+  "gt": "not_fallen"
+ }
+}

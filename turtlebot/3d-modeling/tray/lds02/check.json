@@ -1,0 +1,73 @@
+{
+  "holes_mm": [
+    [
+      -64,
+      -73
+    ],
+    [
+      -64,
+      73
+    ],
+    [
+      64,
+      -73
+    ],
+    [
+      64,
+      73
+    ]
+  ],
+  "diameter_mm": 3.7,
+  "parts": {
+    "02_plate_M3": {
+      "size_mm": [
+        164.0,
+        164.0,
+        4.0
+      ],
+      "closed_solids": 1,
+      "volume_cm3": 104.78,
+      "triangles": 1068
+    },
+    "03_funnel_rim_down": {
+      "size_mm": [
+        168.0,
+        168.0,
+        83.0
+      ],
+      "closed_solids": 1,
+      "volume_cm3": 73.57,
+      "triangles": 48
+    },
+    "01_posts_65mm_x4": {
+      "size_mm": [
+        36.0,
+        36.0,
+        65.0
+      ],
+      "closed_solids": 4,
+      "volume_cm3": 11.73,
+      "triangles": 4096
+    },
+    "extension_45mm_x4": {
+      "size_mm": [
+        36.0,
+        36.0,
+        45.0
+      ],
+      "closed_solids": 4,
+      "volume_cm3": 8.57,
+      "triangles": 4096
+    },
+    "00_fit_gauge_128x146": {
+      "size_mm": [
+        140.0,
+        158.0,
+        1.2
+      ],
+      "closed_solids": 1,
+      "volume_cm3": 7.84,
+      "triangles": 1080
+    }
+  }
+}

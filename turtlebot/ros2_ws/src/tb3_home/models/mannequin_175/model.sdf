@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<sdf version="1.6">
+  <!-- 175mm 마네킹: 메시는 mm 단위라 scale 0.001. 원점 = 발 중심(바닥), +z = 머리, +y = 얼굴 방향.
+       자세·위치는 spawn_figure.launch.py 가 정한다. static: 물리로 넘어지지 않게 고정 -->
+  <model name="mannequin_175">
+    <static>true</static>
+    <link name="body">
+      <collision name="col">
+        <pose>0 0 0.0873 0 0 0</pose>
+        <geometry><box><size>0.084 0.048 0.175</size></box></geometry>
+      </collision>
+      <visual name="vis">
+        <geometry>
+          <mesh><uri>model://mannequin_175/meshes/mannequin_175.stl</uri><scale>0.001 0.001 0.001</scale></mesh>
+        </geometry>
+        <material>
+          <ambient>0.85 0.85 0.82 1</ambient>
+          <diffuse>0.92 0.92 0.90 1</diffuse>
+          <specular>0.2 0.2 0.2 1</specular>
+        </material>
+      </visual>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<!-- 비교 실험용 가상 로봇 카메라: 시뮬 로봇 카메라와 같은 640x480, 화각 0.942rad(Pi 카메라 54°), 10Hz. 토픽 /vcam/cam/image_raw -->
+<sdf version="1.6">
+  <model name="vcam">
+    <static>true</static>
+    <link name="link">
+      <sensor name="cam" type="camera">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <camera>
+          <horizontal_fov>0.942</horizontal_fov>
+          <image><width>640</width><height>480</height><format>R8G8B8</format></image>
+          <clip><near>0.02</near><far>10</far></clip>
+        </camera>
+        <plugin name="vcam_plugin" filename="libgazebo_ros_camera.so">
+          <ros><namespace>/vcam</namespace></ros>
+          <camera_name>cam</camera_name>
+          <frame_name>vcam</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+  </model>
+</sdf>

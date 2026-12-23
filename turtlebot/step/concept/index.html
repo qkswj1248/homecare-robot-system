@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>돌봄 출동 시뮬레이션</title>
+<meta name="claude:search" content="집 평면도 위에서 돌봄 로봇이 움직이는 개념 시뮬레이션. 복약 시간, 활동 미감지 알림 뒤 쓰러짐·수면·미발견 네 상황을 골라 재생하면 로봇이 독에서 나와 집을 탐색하고, 옆의 관제 화면에 이벤트와 실시간 영상 상태가 쌓인다. 독 도킹 방식과 지금까지 합의한 결정, 남은 질문을 함께 정리한 기획 검토 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111418);--ink:light-dark(#1b1f24,#e9ecef);--mute:light-dark(#5b636d,#9aa3ad);
+--floor:light-dark(#f3eee6,#1c2127);--wall:light-dark(#2b2f36,#c5cbd3);--line:light-dark(#d9d4cb,#2d343c);
+--robot:light-dark(#2457d6,#6d96ff);--alert:light-dark(#d93a2b,#ff6a5a);--pill:#f2b705;--ok:light-dark(#0f7a64,#3fc7a6);
+--panel:light-dark(#1b1f24,#0b0d10);--pink:light-dark(#f7f4ef,#171b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 14px}
+.lead{font-size:18px;max-width:62ch;margin:0;color:var(--ink)}
+.lead b{color:var(--robot)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px;align-items:center}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--wall);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--pill);outline-offset:2px}
+button[aria-pressed=true]{background:var(--wall);color:var(--bg)}
+.sp{margin-left:auto;display:flex;gap:6px;align-items:center;color:var(--mute);font-size:14px}
+.sp button{min-width:48px;padding:8px 10px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.map{background:var(--pink);border-radius:14px;padding:10px}
+svg{display:block;width:100%;height:auto}
+.now{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px 6px 2px;font-size:15px}
+.now b{color:var(--robot)}
+.now span:last-child{color:var(--mute);font-variant-numeric:tabular-nums}
+.cc{background:var(--panel);color:#e9ecef;border-radius:14px;padding:16px;display:grid;gap:12px}
+.cc h3{margin:0;font-size:15px;color:#aab3bd;font-weight:600}
+.mode{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700}
+.dot{width:12px;height:12px;border-radius:50%;background:#7b8590;flex:none}
+.live{aspect-ratio:4/3;border-radius:10px;background:#20252b;display:grid;place-items:center;color:#7b8590;font-size:14px;position:relative;overflow:hidden}
+.live.on{background:#2a2420;color:#fff}
+.live .tag{position:absolute;top:8px;left:8px;font-size:13px;font-weight:700;color:#fff;background:var(--alert);padding:2px 8px;border-radius:6px;display:none}
+.live.on .tag{display:block}
+.live svg{width:72%}
+ol.log{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:300px;overflow:auto;font-size:14px}
+.log li{background:#22272e;border-radius:8px;padding:7px 10px;border-left:4px solid #5b636d}
+.log li.alert{border-color:#ff6a5a}.log li.warn{border-color:#f2b705}.log li.ok{border-color:#3fc7a6}.log li.info{border-color:#6d96ff}
+.log time{color:#8d97a2;font-variant-numeric:tabular-nums;margin-right:6px}
+.log code{color:#ffd36b;font-size:13px}
+.note{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.dock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:860px){.dock{grid-template-columns:minmax(0,1fr)}}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--robot);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps b{display:block}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+ul.d{margin:0;padding-left:20px;display:grid;gap:6px}
+ul.d li::marker{color:var(--robot)}
+ul.q li::marker{color:var(--alert)}
+.alt{background:var(--pink)}
+.mark{font-size:13px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<section class="band">
+<div class="wrap">
+<h1>돌봄 출동 시뮬레이션</h1>
+<p class="lead">사람을 대신해 돌보는 로봇이 아니라, <b>사람이 더 빨리 돌볼 수 있도록 돕는 로봇</b>. 평소엔 독에서 쉬다가 복약 시간과 알림이 왔을 때만 움직이고, 알림이 무슨 상황인지 영상으로 판정해 관제에 넘긴다.</p>
+<div class="ctl" role="group" aria-label="상황 고르기">
+<button id="b-med" data-s="med">복약 시간</button>
+<button id="b-fall" data-s="fall">활동 미감지 → 쓰러짐</button>
+<button id="b-bed" data-s="bed">활동 미감지 → 수면</button>
+<button id="b-none" data-s="none">활동 미감지 → 미발견</button>
+<div class="sp" role="group" aria-label="재생 속도">속도
+<button id="v1" data-v="1">1×</button><button id="v3" data-v="3">3×</button><button id="v8" data-v="8">8×</button></div>
+</div>
+<div class="stage">
+<div class="map">
+<svg id="plan" viewBox="0 0 612 504" role="img" aria-label="집 평면도와 로봇 위치"></svg>
+<div class="now"><span id="act">상황을 고르면 재생합니다</span><span id="clk">00:00</span></div>
+</div>
+<aside class="cc" aria-live="polite">
+<h3>관제 화면</h3>
+<div class="mode"><span class="dot" id="mdot"></span><span id="mode">대기 · 독에서 충전</span></div>
+<div class="live" id="live"><span class="tag">LIVE</span><span id="livetxt">실시간 영상 없음 (응급 때만 송출)</span></div>
+<ol class="log" id="log"></ol>
+</aside>
+</div>
+<p class="note">시뮬 시간 기준(로봇 0.2m/s, 360° 회전 약 12.6초). 아레나 2m×3m 축척이며 배치는 예시로, 실물 배치도는 따로 확정한다. <code>가칭</code> 표시 명령·이벤트는 서버·약품 담당과 이름을 맞춰야 한다.</p>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap dock">
+<div>
+<h2>독은 기계로 오차를 흡수한다</h2>
+<ol class="steps">
+<li><span><b>NAV2로 독 앞 목표까지</b>정차 오차는 실물에서 수 cm~15cm, 방향 최대 약 14°.</span></li>
+<li><span><b>0.03~0.05m/s로 천천히 전진</b>L자 가이드가 로봇을 같은 자리로 밀어 넣는다.</span></li>
+<li><span><b>라이다 거리 &lt; 임계값 또는 끼임 감지면 멈춤</b>가이드 벽은 15cm 이상이어야 라이다(0.132m)에 보인다. 임계값은 12/21에 잰다.</span></li>
+<li><span><b>Dobot이 깔때기 중심에 PLA 약 블록(+ 음각)을 놓음</b>20×20cm 깔때기 트레이가 남은 오차를 흡수한다.</span></li>
+</ol>
+</div>
+<svg id="side" viewBox="0 0 520 300" role="img" aria-label="독 옆모습: L자 가이드, 로봇, 깔때기 트레이, Dobot"></svg>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap cols">
+<div>
+<h2>합의한 것</h2>
+<ul class="d">
+<li>존재 이유는 <b>알림의 모호성 해소</b>. 센서를 이기는 게 아니라 센서 위에 얹힌다.</li>
+<li>주 시장은 홈케어(독거노인). 병동 안은 거절: 응급 호출에 사람 대신 로봇이 가면 거부감이 생긴다.</li>
+<li>평상시는 독 대기 + 복약 시간에 맞춘 저빈도 순찰(하루 1~3회). 순찰은 목적이 아니라 현장 확인의 수단.</li>
+<li>출동 근거는 활동 미감지(실제 대응의 91.4%, 2025년, 보건복지부 실적 인용 보도)와 좌표가 있는 낙상 알림 둘 다.</li>
+<li>찾으면 확인을 대신한다(바닥 쓰러짐 → 응급 + 영상, 침대 → 수면 보고). 못 찾으면 "거주자 미발견 + 확인한 방"을 보고하고 기존 절차(전화·보호자·방문)로 넘긴다.</li>
+<li>복약: Dobot이 독에 선 터틀봇 트레이에 약 블록을 놓고, 로봇이 음성으로 알린다. 복용 확인은 "만남·상태 확인·알림 전달"까지다.</li>
+<li>시간 표현은 "수 분 이내"(아레나 한 바퀴 약 66초, 30평 집 약 3분 추정).</li>
+<li>맵은 12/21 teleop으로 그리고, 시뮬은 회귀 시험용으로만 쓴다.</li>
+</ul>
+</div>
+<div>
+<h2>남은 질문</h2>
+<ul class="d q">
+<li>트레이를 어디에, 몇 cm 높이로 붙이나. 윗판의 라이다와 앞쪽 카메라를 가리면 안 된다.</li>
+<li>독 정차 오차와 라이다 멈춤 임계값: 12/21에 독으로 10번 보내서 잰다.</li>
+<li>신규 명령·이벤트 이름(가칭 4개)과 관제 화면 처리: 서버·약품 담당과 맞춘다.</li>
+<li>아레나 물리 배치도: 독·Dobot·침대·마네킹 자리를 바닥 기준으로 정한다.</li>
+<li>Pi5와 주변장치의 쓰임: 음성 알림 스피커 포함.</li>
+<li>활동 미감지의 기준 시간: 공개 자료에서 확인하지 못했다.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<script>
+{
+const S=180,X=x=>(x+1.2)*S,Y=y=>(1.2-y)*S,NS='http://www.w3.org/2000/svg';
+const svg=document.getElementById('plan');
+const el=(t,a,p=svg)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const DOCK=[-0.55,-0.62],PRE=[-0.55,-0.32],DOBOT=[-0.55,-1.22],CHAIR=[0.15,0.62],FALL=[1.45,-0.55],BED=[1.775,0.70];
+
+// 평면도
+const R=(x0,y0,x1,y1,a)=>el('rect',Object.assign({x:X(x0),y:Y(y1),width:(x1-x0)*S,height:(y1-y0)*S},a));
+R(-1,-1,2,1,{fill:'var(--floor)'});
+R(1.625,0.475,1.925,0.925,{fill:'var(--bg)',stroke:'var(--wall)','stroke-width':2,rx:6});
+el('text',{x:X(1.775),y:Y(0.70)+38,'text-anchor':'middle','font-size':13,fill:'var(--mute)'}).textContent='침대';
+const T=0.15,W=(x0,y0,x1,y1)=>R(Math.min(x0,x1)-T/2,Math.min(y0,y1)-T/2,Math.max(x0,x1)+T/2,Math.max(y0,y1)+T/2,{fill:'var(--wall)'});
+W(-1,-1,2,-1);W(-1,1,2,1);W(-1,-1,-1,1);W(2,-1,2,1);W(0.8,-1,0.8,-0.475);W(0.8,0.475,0.8,1);
+el('text',{x:X(-0.35),y:Y(0.78),'text-anchor':'middle','font-size':17,'font-weight':700,fill:'var(--mute)'}).textContent='거실';
+el('text',{x:X(1.25),y:Y(0.78),'text-anchor':'middle','font-size':17,'font-weight':700,fill:'var(--mute)'}).textContent='침실';
+el('circle',{cx:X(CHAIR[0]),cy:Y(CHAIR[1]),r:0.13*S,fill:'none',stroke:'var(--line)','stroke-width':3});
+el('text',{x:X(CHAIR[0])+30,y:Y(CHAIR[1])+5,'font-size':13,fill:'var(--mute)'}).textContent='의자';
+// 독 L자 가이드
+el('path',{d:`M${X(-0.75)} ${Y(-0.45)} L${X(-0.75)} ${Y(-0.80)} L${X(-0.35)} ${Y(-0.80)} L${X(-0.35)} ${Y(-0.62)}`,fill:'none',stroke:'var(--robot)','stroke-width':6,'stroke-linecap':'round'});
+el('text',{x:X(-0.18),y:Y(-0.70),'font-size':13,fill:'var(--robot)'}).textContent='독(L자 가이드)';
+// 벽 밖: Dobot, 컨베이어
+R(-1.15,-1.52,0.2,-1.42,{fill:'var(--line)',rx:4});
+el('text',{x:X(0.25),y:Y(-1.47)+5,'font-size':13,fill:'var(--mute)'}).textContent='컨베이어';
+el('circle',{cx:X(DOBOT[0]),cy:Y(DOBOT[1]),r:16,fill:'var(--wall)'});
+el('text',{x:X(DOBOT[0])+24,y:Y(DOBOT[1])+5,'font-size':13,fill:'var(--mute)'}).textContent='Dobot';
+const arm=el('line',{x1:X(DOBOT[0]),y1:Y(DOBOT[1]),x2:X(DOBOT[0]),y2:Y(DOBOT[1])-20,stroke:'var(--wall)','stroke-width':6,'stroke-linecap':'round'});
+
+// 할머니
+const gma=el('g',{});
+// 카메라 시야
+const fov=el('path',{fill:'var(--robot)','fill-opacity':.13});
+// 로봇
+const rob=el('g',{});
+el('rect',{x:-0.15*S,y:-0.14*S,width:0.28*S,height:0.28*S,rx:10,fill:'var(--robot)'},rob);
+el('circle',{cx:-0.02*S,cy:0,r:9,fill:'var(--bg)','fill-opacity':.85},rob);
+el('rect',{x:0.09*S,y:-10,width:7,height:20,rx:2,fill:'var(--bg)'},rob);
+const tray=el('g',{},rob);
+el('rect',{x:-0.13*S,y:-0.1*S,width:0.2*S,height:0.2*S,rx:4,fill:'none',stroke:'var(--pill)','stroke-width':3},tray);
+const blk=el('g',{});
+el('rect',{x:-8,y:-8,width:16,height:16,rx:3,fill:'var(--pill)',stroke:'#7a5b00','stroke-width':1.5},blk);
+el('path',{d:'M-4 0H4M0 -4V4',stroke:'#7a5b00','stroke-width':2},blk);
+const bub=el('g',{visibility:'hidden'});
+const bubR=el('rect',{rx:10,fill:'var(--wall)'},bub);const bubT=el('text',{'font-size':14,fill:'var(--bg)','font-weight':600},bub);
+
+// 상태
+let rb,gm,steps,si,simT,speed=3,last=0,sayUntil=0,run=false,carry=false,blkPos=null;
+const log=document.getElementById('log'),act=document.getElementById('act'),clk=document.getElementById('clk');
+const modeT=document.getElementById('mode'),mdot=document.getElementById('mdot'),live=document.getElementById('live'),livetxt=document.getElementById('livetxt');
+const setMode=(t,c)=>{modeT.textContent=t;mdot.style.background=c};
+const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+function addLog(txt,kind,code){const li=document.createElement('li');li.className=kind;const tm=document.createElement('time');tm.textContent=fmt(simT);li.append(tm);
+ if(code){const c=document.createElement('code');c.textContent=code;li.append(c,' ')}li.append(txt);log.prepend(li)}
+function drawGma(){gma.innerHTML='';if(!gm)return;const[x,y]=gm.p;
+ if(gm.pose==='sit'){el('circle',{cx:X(x),cy:Y(y)-6,r:9,fill:'var(--ink)'},gma);el('rect',{x:X(x)-11,y:Y(y)+4,width:22,height:16,rx:8,fill:'var(--ink)'},gma)}
+ else{el('rect',{x:X(x)-0.1*S,y:Y(y)-6,width:0.2*S,height:12,rx:6,fill:gm.fall?'var(--alert)':'var(--ink)'},gma);el('circle',{cx:X(x)-0.1*S-4,cy:Y(y),r:8,fill:gm.fall?'var(--alert)':'var(--ink)'},gma)}}
+const ang=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function seen(){if(!gm)return false;const dx=gm.p[0]-rb.x,dy=gm.p[1]-rb.y,d=Math.hypot(dx,dy);return d<1.5&&Math.abs(ang(Math.atan2(dy,dx)-rb.th))<0.47}
+function draw(){
+ rob.setAttribute('transform',`translate(${X(rb.x)} ${Y(rb.y)}) rotate(${-rb.th*180/Math.PI})`);
+ const L=1.4*S,a=rb.th,h=0.47;fov.setAttribute('d',`M${X(rb.x)} ${Y(rb.y)} L${X(rb.x)+L*Math.cos(a-h)} ${Y(rb.y)-L*Math.sin(a-h)} A${L} ${L} 0 0 0 ${X(rb.x)+L*Math.cos(a+h)} ${Y(rb.y)-L*Math.sin(a+h)} Z`);
+ const s=seen();fov.setAttribute('fill',s?'var(--alert)':'var(--robot)');fov.setAttribute('fill-opacity',s?.2:.13);
+ const bp=carry?[X(rb.x),Y(rb.y)]:blkPos;blk.setAttribute('visibility',bp?'visible':'hidden');if(bp)blk.setAttribute('transform',`translate(${bp[0]} ${bp[1]})`);
+ if(simT<sayUntil){bub.setAttribute('visibility','visible');const bx=X(rb.x)-20,by=Y(rb.y)-58;bubT.setAttribute('x',bx+12);bubT.setAttribute('y',by+24);
+  const w=bubT.getComputedTextLength()+24;bubR.setAttribute('x',bx);bubR.setAttribute('y',by);bubR.setAttribute('width',w);bubR.setAttribute('height',36)}else bub.setAttribute('visibility','hidden');
+ clk.textContent='경과 '+fmt(simT)}
+
+// 행동
+const mv=(pts,o={})=>Object.assign({t:'mv',pts,i:0},o),wt=(s,label)=>({t:'wt',s,label}),spin=label=>({t:'sp',s:2*Math.PI/0.5,label}),
+ lg=(txt,kind,code)=>({t:'lg',txt,kind,code}),say=txt=>({t:'say',txt}),fn=f=>({t:'fn',f}),face=p=>({t:'face',p});
+const out=()=>[mv([PRE],{rev:1,label:'독에서 후진으로 나옴'})];
+const home=()=>[mv([PRE],{label:'독으로 복귀 (NAV2)'}),face([PRE[0],-2]),mv([DOCK],{v:0.04,label:'저속 도킹 0.04m/s (라이다 거리로 멈춤)'}),lg('도킹 완료 · 대기','info'),fn(()=>setMode('대기 · 독에서 충전','#7b8590'))];
+const alarm=()=>[lg('활동 미감지 알림: 장시간 움직임 없음 (활동감지기)','warn'),lg('로봇에 집 안 확인 명령','info','check_resident 가칭'),fn(()=>setMode('출동 · 집 안 확인 중','#f2b705'))];
+const living=()=>[mv([[-0.2,0]],{label:'거실로 이동'}),spin('거실 360° 둘러보기'),lg('거실 확인: 사람 없음','info')];
+const SC={
+ med:{g:{p:CHAIR,pose:'sit'},steps:()=>[
+  lg('복약 일정 → 약 준비 작업 생성 (스케줄러)','info'),fn(()=>setMode('복약 · 약 수령 중','#f2b705')),
+  {t:'pill',s:3,label:'Dobot이 약 블록을 깔때기 트레이에'},lg('약 블록 적재 완료','ok','medication_loaded 가칭'),
+  ...out(),mv([[0.15,0.08]],{label:'할머니 생활공간으로'}),face(CHAIR),say('할머니, 약 드실 시간이에요~!'),wt(5,'만남·상태 확인 (YOLO Pose: 앉아 계심)'),
+  lg('복약 알림 전달 · 앉아 계심 확인','ok','medication_reminded 가칭'),fn(()=>{carry=false;blkPos=[X(CHAIR[0])+18,Y(CHAIR[1])]}),wt(3,'약 블록을 집어 가시길 기다림'),
+  ...home()]},
+ fall:{g:{p:FALL,pose:'lie',fall:1},steps:()=>[...alarm(),...out(),...living(),
+  mv([[0.75,0],[1.05,-0.08]],{label:'침실로 이동'}),face(FALL),lg('누운 사람 후보: 바닥 (침대 구역 밖)','warn'),
+  mv([[1.0,-0.3]],{label:'관찰점으로 접근 (사람 0.5m)'}),face(FALL),wt(10,'정지 관찰 10초: 바닥 누움 + 움직임 없음'),
+  lg('응급 시작 · 관제 경보','alert','emergency_started'),fn(()=>{setMode('응급 · 관제 확인 중','#ff6a5a');live.classList.add('on');livetxt.textContent='';liveImg()}),
+  lg('사람 확인: 바닥, 누움, 정지','alert','person_found'),wt(4,'첫 사진 (얼굴 보이는 프레임)'),lg('현장 사진 1장','info','captures'),lg('사진 전송 끝','info','capture_done'),
+  wt(3,'곁에서 영상 유지 · 관제 해제를 기다림'),lg('로봇은 해제(end_emergency)까지 곁에서 영상 유지','info')]},
+ bed:{g:{p:BED,pose:'lie'},steps:()=>[...alarm(),...out(),...living(),
+  mv([[0.75,0],[1.2,0.1]],{label:'침실로 이동'}),face(BED),wt(5,'침대 위 누움 = 누워도 되는 구역'),
+  lg('침실 침대에서 수면 중으로 판정 · 정상','ok','resident_status 가칭'),fn(()=>setMode('정상 · 수면 확인','#3fc7a6')),wt(2,'보고 끝'),...home()]},
+ none:{g:null,steps:()=>[...alarm(),...out(),...living(),
+  mv([[0.75,0],[1.3,-0.05]],{label:'침실로 이동'}),spin('침실 360° 둘러보기'),
+  lg('거주자 미발견 · 확인한 방: 거실, 침실','warn','resident_status 가칭'),fn(()=>setMode('미발견 · 기존 절차로','#f2b705')),
+  lg('관제: 전화 확인 → 보호자 확인 → 필요 시 방문','warn'),...home()]}};
+
+function liveImg(){live.querySelector('svg')?.remove();const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','0 0 160 120');
+ s.innerHTML='<rect width="160" height="120" fill="#3a332c"/><rect y="70" width="160" height="50" fill="#5b5147"/><rect x="40" y="78" width="70" height="12" rx="6" fill="#e9e2d8"/><circle cx="36" cy="84" r="8" fill="#e9e2d8"/>';live.append(s)}
+
+function reset(name){rb={x:DOCK[0],y:DOCK[1],th:-Math.PI/2};gm=SC[name].g?{...SC[name].g}:null;simT=0;si=0;sayUntil=0;carry=false;blkPos=null;
+ steps=SC[name].steps();log.innerHTML='';live.classList.remove('on');live.querySelector('svg')?.remove();livetxt.textContent='실시간 영상 없음 (응급 때만 송출)';
+ setMode('대기 · 독에서 충전','#7b8590');drawGma();run=true;
+ document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===name))}
+
+function step(dt){
+ while(dt>0&&si<steps.length){const s=steps[si];
+  if(s.label)act.textContent=s.label;
+  if(s.t==='lg'){addLog(s.txt,s.kind,s.code);si++;continue}
+  if(s.t==='fn'){s.f();si++;continue}
+  if(s.t==='say'){sayUntil=simT+6;si++;continue}
+  if(s.t==='wt'||s.t==='sp'||s.t==='pill'){s.left??=s.s;const u=Math.min(dt,s.left);s.left-=u;dt-=u;
+   if(s.t==='sp')rb.th+=0.5*u;
+   if(s.t==='pill'){const k=1-s.left/s.s,tx=X(rb.x),ty=Y(rb.y),fx=X(DOBOT[0]),fy=Y(DOBOT[1]);blkPos=[fx+(tx-fx)*k,fy+(ty-fy)*k-Math.sin(k*Math.PI)*30];
+    arm.setAttribute('x2',blkPos[0]);arm.setAttribute('y2',blkPos[1]);if(s.left<=0){carry=true;blkPos=null;arm.setAttribute('x2',fx);arm.setAttribute('y2',fy-20)}}
+   if(s.left<=0)si++;continue}
+  if(s.t==='face'){const want=Math.atan2(s.p[1]-rb.y,s.p[0]-rb.x),d=ang(want-rb.th),u=Math.min(dt,Math.abs(d)/1.5);rb.th+=Math.sign(d)*1.5*u;dt-=u;if(Math.abs(ang(want-rb.th))<0.01){rb.th=want;si++}continue}
+  if(s.t==='mv'){const p=s.pts[s.i],dx=p[0]-rb.x,dy=p[1]-rb.y,d=Math.hypot(dx,dy);
+   if(d<0.005){s.i++;if(s.i>=s.pts.length)si++;continue}
+   const want=Math.atan2(dy,dx)+(s.rev?Math.PI:0),da=ang(want-rb.th);
+   if(Math.abs(da)>0.03){const u=Math.min(dt,Math.abs(da)/1.5);rb.th+=Math.sign(da)*1.5*u;dt-=u;continue}
+   const v=s.v||0.2,u=Math.min(dt,d/v);rb.x+=dx/d*v*u;rb.y+=dy/d*v*u;dt-=u;continue}
+  si++}
+ if(si>=steps.length&&run){run=false;act.textContent='끝 · 다른 상황을 골라 보세요'}}
+
+function frame(ts){const dt=Math.min(0.05,(ts-last)/1000)*speed;last=ts;if(run){simT+=dt;step(dt)}if(rb)draw();requestAnimationFrame(frame)}
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>reset(b.dataset.s)));
+document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{speed=+b.dataset.v;document.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b))}));
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)speed=8;
+document.getElementById('v'+(speed===8?8:3)).setAttribute('aria-pressed',true);
+reset('med');requestAnimationFrame(t=>{last=t;frame(t)});
+
+// 독 옆모습
+const sd=document.getElementById('side'),se=(t,a)=>el(t,a,sd);
+se('rect',{x:0,y:250,width:520,height:4,fill:'var(--wall)'});
+se('rect',{x:40,y:150,width:14,height:100,fill:'var(--robot)'});
+se('text',{x:20,y:140,'font-size':14,fill:'var(--robot)'}).textContent='가이드 벽 ≥15cm';
+se('rect',{x:70,y:200,width:200,height:44,rx:8,fill:'var(--robot)'});se('circle',{cx:100,cy:244,r:10,fill:'var(--wall)'});se('circle',{cx:240,cy:244,r:10,fill:'var(--wall)'});
+se('rect',{x:150,y:186,width:40,height:14,rx:4,fill:'var(--wall)'});
+se('text',{x:142,y:178,'font-size':13,fill:'var(--mute)'}).textContent='라이다 0.132m';
+se('line',{x1:0,y1:193,x2:520,y2:193,stroke:'var(--mute)','stroke-dasharray':'4 5'});
+se('path',{d:'M200 120 L290 120 L262 160 L228 160 Z',fill:'none',stroke:'var(--pill)','stroke-width':4});
+se('text',{x:300,y:132,'font-size':14,fill:'var(--ink)'}).textContent='깔때기 트레이 20×20cm';
+se('text',{x:300,y:152,'font-size':13,fill:'var(--alert)'}).textContent='위치·높이 미정 (라이다를 가리면 안 됨)';
+se('line',{x1:228,y1:160,x2:200,y2:200,stroke:'var(--pill)','stroke-width':2,'stroke-dasharray':'3 4'});
+se('line',{x1:262,y1:160,x2:240,y2:200,stroke:'var(--pill)','stroke-width':2,'stroke-dasharray':'3 4'});
+se('rect',{x:430,y:180,width:60,height:70,rx:6,fill:'var(--wall)'});
+se('path',{d:'M460 180 L430 70 L262 90',fill:'none',stroke:'var(--wall)','stroke-width':10,'stroke-linecap':'round','stroke-linejoin':'round'});
+se('rect',{x:235,y:84,width:22,height:22,rx:3,fill:'var(--pill)',stroke:'#7a5b00'});
+se('text',{x:440,y:276,'font-size':14,fill:'var(--ink)'}).textContent='Dobot';
+se('path',{d:'M330 225 L290 225',stroke:'var(--robot)','stroke-width':3,'marker-end':'url(#ar)'});
+const df=se('defs',{});const mk=el('marker',{id:'ar',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:6,markerHeight:6,orient:'auto'},df);el('path',{d:'M0 0L10 5L0 10Z',fill:'var(--robot)'},mk);
+se('text',{x:336,y:230,'font-size':13,fill:'var(--robot)'}).textContent='0.03~0.05m/s 전진';
+}
+</script>
+</body>
+</html>

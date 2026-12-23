@@ -1,0 +1,189 @@
+[
+  {
+    "event_id": "evt-20261215-7502",
+    "message_id": "evt-20261215-7502-01",
+    "robot_id": "tb3-01",
+    "ts": "2026-12-15T20:53:07.210+09:00",
+    "type": "emergency_started",
+    "source": "simulation",
+    "severity": "suspected",
+    "abnormal_type": "fall_suspected",
+    "mode": "emergency",
+    "map_id": "home-01",
+    "pose": {
+      "x": -0.359,
+      "y": -0.778,
+      "yaw": -1.613
+    },
+    "room": "living",
+    "target": {
+      "x": -0.5,
+      "y": 0.5
+    },
+    "evidence": null,
+    "detail": null,
+    "_lat": 0.687
+  },
+  {
+    "event_id": "evt-20261215-7502",
+    "message_id": "evt-20261215-7502-02",
+    "robot_id": "tb3-01",
+    "ts": "2026-12-15T20:53:37.098+09:00",
+    "type": "arrived",
+    "source": "simulation",
+    "severity": "suspected",
+    "abnormal_type": "fall_suspected",
+    "mode": "emergency",
+    "map_id": "home-01",
+    "pose": {
+      "x": -0.305,
+      "y": -0.23,
+      "yaw": 1.593
+    },
+    "room": "living",
+    "target": {
+      "x": -0.5,
+      "y": 0.5
+    },
+    "evidence": null,
+    "detail": {
+      "stream_id": "evt-20261215-7502"
+    },
+    "_lat": null
+  },
+  {
+    "event_id": "evt-20261215-7502",
+    "message_id": "evt-20261215-7502-03",
+    "robot_id": "tb3-01",
+    "ts": "2026-12-15T20:54:11.628+09:00",
+    "type": "arrived",
+    "source": "simulation",
+    "severity": "suspected",
+    "abnormal_type": "fall_suspected",
+    "mode": "emergency",
+    "map_id": "home-01",
+    "pose": {
+      "x": 0.197,
+      "y": -0.162,
+      "yaw": 2.571
+    },
+    "room": "living",
+    "target": {
+      "x": -0.5,
+      "y": 0.5
+    },
+    "evidence": null,
+    "detail": null,
+    "_lat": null
+  },
+  {
+    "event_id": "evt-20261215-7502",
+    "message_id": "evt-20261215-7502-04",
+    "robot_id": "tb3-01",
+    "ts": "2026-12-15T20:54:13.672+09:00",
+    "type": "person_found",
+    "source": "simulation",
+    "severity": "suspected",
+    "abnormal_type": "fall_suspected",
+    "mode": "emergency",
+    "map_id": "home-01",
+    "pose": {
+      "x": 0.195,
+      "y": -0.163,
+      "yaw": 2.508
+    },
+    "room": "living",
+    "target": {
+      "x": -0.511,
+      "y": 0.5
+    },
+    "evidence": {
+      "posture": "lying",
+      "surface": "floor",
+      "activity": "stationary",
+      "voice_response": "unknown"
+    },
+    "detail": null,
+    "_lat": null
+  },
+  {
+    "event_id": "evt-20261215-7502",
+    "message_id": "evt-20261215-7502-05",
+    "robot_id": "tb3-01",
+    "ts": "2026-12-15T20:54:24.075+09:00",
+    "type": "assessment_updated",
+    "source": "simulation",
+    "severity": "emergency",
+    "abnormal_type": "fall_suspected",
+    "mode": "emergency",
+    "map_id": "home-01",
+    "pose": {
+      "x": 0.206,
+      "y": -0.174,
+      "yaw": 2.448
+    },
+    "room": "living",
+    "target": {
+      "x": -0.511,
+      "y": 0.5
+    },
+    "evidence": {
+      "posture": "lying",
+      "surface": "floor",
+      "activity": "stationary",
+      "voice_response": "unknown"
+    },
+    "detail": null,
+    "_lat": null
+  },
+  {
+    "event_id": "evt-20261215-7502",
+    "message_id": "evt-20261215-7502-06",
+    "robot_id": "tb3-01",
+    "ts": "2026-12-15T20:54:24.130+09:00",
+    "type": "capture_done",
+    "source": "simulation",
+    "severity": "emergency",
+    "abnormal_type": "fall_suspected",
+    "mode": "emergency",
+    "map_id": "home-01",
+    "pose": {
+      "x": 0.206,
+      "y": -0.174,
+      "yaw": 2.448
+    },
+    "room": "living",
+    "target": {
+      "x": -0.511,
+      "y": 0.5
+    },
+    "evidence": null,
+    "detail": {
+      "total": 1,
+      "reason": null
+    },
+    "_lat": null
+  },
+  {
+    "event_id": "evt-20261215-7502",
+    "message_id": "evt-20261215-7502-07",
+    "robot_id": "tb3-01",
+    "ts": "2026-12-15T20:54:33.754+09:00",
+    "type": "emergency_ended",
+    "source": "simulation",
+    "severity": "emergency",
+    "abnormal_type": "fall_suspected",
+    "mode": "idle",
+    "map_id": "home-01",
+    "pose": {
+      "x": 0.207,
+      "y": -0.175,
+      "yaw": 2.435
+    },
+    "room": "living",
+    "target": null,
+    "evidence": null,
+    "detail": null,
+    "_lat": null
+  }
+]

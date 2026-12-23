@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>트레이 장착 3D 형상</title>
+<meta name="claude:search" content="소형 바퀴 로봇 위에 기둥 네 개로 판을 띄우고 깔때기 트레이를 얹은 조립 형상을 돌려 보는 3D 뷰어. 마우스로 회전·확대하고, 라이다 스캔 평면과 카메라 시야를 켜고 끄며, 약 블록을 떨어뜨려 깔때기가 위치 오차를 흡수해 가운데로 모으는 모습을 본다. 기구 설계 검토용 CAD 미리보기.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#1b1f24,#e9ecef);--mute:light-dark(#5b636d,#9aa3ad);
+--stage:light-dark(#eceae5,#1a1f25);--robot:light-dark(#2457d6,#6d96ff);--alert:light-dark(#d93a2b,#ff6a5a);--pill:#f2b705;--paper:light-dark(#f7f4ef,#171b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(30px,4.2vw,44px);line-height:1.05;margin:0 0 8px}
+.lead{margin:0;max-width:68ch;font-size:17px}
+.stage{position:relative;margin-top:18px;background:var(--stage);border-radius:16px;height:min(68vh,620px);min-height:360px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;pointer-events:none}
+.hint{position:absolute;left:12px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--pill);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.go{background:var(--pill);border-color:var(--pill);color:#1b1f24;font-weight:700}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:18px}
+.dims div{background:var(--paper);border-radius:12px;padding:10px 14px}
+.dims b{display:block;font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums}
+.dims small{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:12px 0 0}
+</style>
+</head>
+<body>
+<section class="band">
+<div class="wrap">
+<h1>트레이 장착 3D 형상</h1>
+<p class="lead">표준 Waffle Pi 위에 8mm 기둥 4개로 170×170mm 판을 155mm 높이에 띄우고, 170mm 깔때기를 얹은 모습이다. 부품은 모두 A1 mini(180×180mm) 출력판에 들어간다. 로봇 몸체·라이다·바퀴는 ROBOTIS 배포 모델 그대로다.</p>
+<div class="stage">
+<canvas id="cv" aria-label="로봇과 트레이 3D 모델, 끌어서 회전"></canvas>
+<div id="load">모델 불러오는 중…</div>
+<div class="hint">끌어서 회전 · 휠로 확대 · 오른쪽 끌기로 이동</div>
+</div>
+<div class="ctl">
+<button id="drop" class="go">약 블록 떨어뜨리기</button>
+<button id="t-scan" aria-pressed="true">라이다 스캔 평면</button>
+<button id="t-cam" aria-pressed="true">카메라 시야</button>
+<button id="t-tray" aria-pressed="true">트레이</button>
+<button id="v-iso">비스듬히</button><button id="v-side">옆</button><button id="v-top">위</button><button id="v-front">앞</button>
+</div>
+<div class="dims">
+<div><b>155mm</b><small>판 바닥 (라이다 꼭대기 141mm보다 14mm 위)</small></div>
+<div><b>132mm</b><small>라이다 스캔 평면 · 기둥이 가리는 비율 4.8%</small></div>
+<div><b>103~109mm</b><small>라이다에서 기둥까지 · 라이다 최소 측정 거리(120mm)보다 가까워 원래 안 찍힘</small></div>
+<div><b>170 → 40mm</b><small>깔때기 입구 → 출구, 벽 경사 35°, 높이 46mm</small></div>
+<div><b>약 225mm</b><small>깔때기 위 끝 = Dobot이 놓는 높이</small></div>
+<div><b>±65mm</b><small>블록을 놓는 위치가 이만큼 어긋나도 가운데 컵으로 모임</small></div>
+</div>
+<p class="note">빨간 원판: 라이다 스캔 평면(132mm), 진한 부채꼴은 기둥 그림자. 파란 사각뿔: 카메라 화각 54°×41°. 블록 낙하는 마찰 없는 단순 애니메이션이라 실제 미끄러짐은 경사 35°·PLA 마찰로 따로 확인한다.</p>
+</div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const cv=document.getElementById('cv'),load=document.getElementById('load');
+if(!window.THREE){load.textContent='3D 라이브러리를 불러오지 못했습니다'}else{
+const dark=()=>matchMedia('(prefers-color-scheme: dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,5,5000);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.target.set(-60,140,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x667080,0.75));
+const sun=new THREE.DirectionalLight(0xffffff,0.75);sun.position.set(300,600,400);scene.add(sun);
+// ROS 좌표(z 위, x 앞) → three(y 위)
+const root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.6,metalness:.1},o));
+const box=(w,d,h,x,y,z,m,p=root)=>{const g=new THREE.Mesh(new THREE.BoxGeometry(w,d,h),m);g.position.set(x,y,z);p.add(g);return g};
+// 바닥
+const floor=new THREE.Mesh(new THREE.CircleGeometry(520,64),M(0xbfbab2,{transparent:true,opacity:.35}));root.add(floor);
+// 카메라 본체
+box(15,30,27,78,0,107,M(0x7a1f1f));
+// 트레이
+const tray=new THREE.Group();root.add(tray);
+const pla=M(0xf4f1ea,{roughness:.8}),post=M(0xd93a2b);
+for(const[x,y]of[[15,75],[15,-75],[-135,75],[-135,-75]]){const c=new THREE.Mesh(new THREE.CylinderGeometry(4,4,36,20),post);c.rotation.x=Math.PI/2;c.position.set(x,y,137);tray.add(c)}
+box(170,170,4,-60,0,157,pla,tray);
+const CX=-60,CUP0=159,CUP1=179,F1=224.5;
+for(const s of[-1,1]){box(44,2,20,CX,s*21,169,pla,tray);box(2,44,20,CX+s*21,0,169,pla,tray)}
+const fg=new THREE.CylinderGeometry(85*Math.SQRT2,20*Math.SQRT2,F1-CUP1,4,1,true);
+const fun=new THREE.Mesh(fg,M(0xf2b705,{side:THREE.DoubleSide,transparent:true,opacity:.55,roughness:.5}));
+fun.rotation.set(Math.PI/2,Math.PI/4,0);fun.position.set(CX,0,(CUP1+F1)/2);tray.add(fun);
+const edges=new THREE.LineSegments(new THREE.EdgesGeometry(fg),new THREE.LineBasicMaterial({color:0x9a7300}));edges.rotation.copy(fun.rotation);edges.position.copy(fun.position);tray.add(edges);
+// 약 블록
+const blk=new THREE.Group();tray.add(blk);
+box(25,25,25,0,0,0,M(0xf2b705,{roughness:.4}),blk);const pm=M(0x7a5b00);box(15,3,1,0,0,12.8,pm,blk);box(3,15,1,0,0,12.8,pm,blk);
+const REST=[CX,0,CUP0+12.5];blk.position.set(...REST);
+// 라이다 스캔 평면 + 기둥 그림자
+const scan=new THREE.Group();root.add(scan);
+const sd=new THREE.Mesh(new THREE.RingGeometry(70,480,96),M(0xd93a2b,{transparent:true,opacity:.14,side:THREE.DoubleSide,depthWrite:false}));sd.position.set(-64,0,132);scan.add(sd);
+for(const[x,y]of[[15,75],[15,-75],[-135,75],[-135,-75]]){const dx=x+64,dy=y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx),w=2*Math.atan(4/d);
+ const g=new THREE.Mesh(new THREE.RingGeometry(d,480,8,1,a-w/2,w),M(0x5a0d06,{transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false}));g.position.set(-64,0,132.5);scan.add(g)}
+// 카메라 화각
+const camv=new THREE.Group();root.add(camv);
+{const L=420,h=Math.tan(27*Math.PI/180)*L,v=Math.tan(20.5*Math.PI/180)*L,o=new THREE.Vector3(86,0,107),c=[[L,h,v],[L,-h,v],[L,-h,-v],[L,h,-v]].map(([a,b,e])=>new THREE.Vector3(o.x+a,b,o.z+e));
+ const pts=[];for(let i=0;i<4;i++){pts.push(o,c[i],c[i],c[(i+1)%4])}
+ camv.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineBasicMaterial({color:0x2457d6})));
+ const fg2=new THREE.BufferGeometry().setFromPoints([o,c[0],c[1],o,c[1],c[2],o,c[2],c[3],o,c[3],c[0]]);fg2.computeVertexNormals();
+ camv.add(new THREE.Mesh(fg2,M(0x2457d6,{transparent:true,opacity:.08,side:THREE.DoubleSide,depthWrite:false})))}
+// 로봇 메시
+const parts={body:0x2b2f36,lidar:0x4a5059,tire_l:0x16181b,tire_r:0x16181b};
+(async()=>{const r=await fetch('meshes.json');if(!r.ok)throw new Error('meshes.json');
+ const rd=r.body.getReader(),ch=[];let k=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);k+=value.length;load.textContent=`모델 불러오는 중… ${(k/1048576).toFixed(1)}MB / 약 2.7MB`}
+ const buf=new Uint8Array(k);let p=0;for(const c of ch){buf.set(c,p);p+=c.length}
+ const data=JSON.parse(new TextDecoder().decode(buf));
+ for(const n in parts){const bin=atob(data[n]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const q=new Int16Array(u.buffer),f=new Float32Array(q.length);for(let i=0;i<q.length;i++)f[i]=q[i]/10;
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(f,3));g.computeVertexNormals();root.add(new THREE.Mesh(g,M(parts[n],{roughness:.55})))}
+ load.remove()})().catch(e=>{load.textContent='모델 파일을 불러오지 못했습니다: '+e.message});
+// 시점
+const V={iso:[520,420,560],side:[-60,170,820],top:[-60,900,1],front:[760,180,0]};
+const view=k=>{const p=V[k];cam.position.set(p[0],p[1],p[2]);ctl.target.set(-60,130,0);ctl.update()};view('iso');
+for(const k in V)document.getElementById('v-'+k).addEventListener('click',()=>view(k));
+const tog=(id,o)=>{const b=document.getElementById(id);b.addEventListener('click',()=>{o.visible=!o.visible;b.setAttribute('aria-pressed',o.visible)})};
+tog('t-scan',scan);tog('t-cam',camv);tog('t-tray',tray);
+// 낙하
+let anim=null;
+document.getElementById('drop').addEventListener('click',()=>{tray.visible=true;document.getElementById('t-tray').setAttribute('aria-pressed',true);
+ const dx=(Math.random()*2-1)*65,dy=(Math.random()*2-1)*65,m=Math.max(Math.abs(dx),Math.abs(dy),20),zs=CUP1+(m-20)/65*(F1-CUP1)+12.5;
+ anim={t:0,dx,dy,zs};});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function step(dt){if(!anim)return;anim.t+=reduce?9:dt;const{t,dx,dy,zs}=anim,z0=330;
+ if(t<0.5){const k=t/0.5;blk.position.set(CX+dx,dy,z0+(zs-z0)*k*k)}
+ else if(t<1.3){const k=(t-0.5)/0.8,e=k*k;const zr=CUP1+12.5+(zs-CUP1-12.5)*(1-e);blk.position.set(CX+dx*(1-e),dy*(1-e),zr)}
+ else if(t<1.6){const k=(t-1.3)/0.3;blk.position.set(CX,0,CUP1+12.5-(CUP1-CUP0)*k)}
+ else{blk.position.set(...REST);anim=null}}
+const ro=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(cv);
+let last=performance.now();
+R.setAnimationLoop(now=>{const dt=Math.min(.05,(now-last)/1000);last=now;step(dt);floor.material.color.set(dark()?0x3a4048:0xbfbab2);ctl.update();R.render(scene,cam)});
+}
+}
+</script>
+</body>
+</html>

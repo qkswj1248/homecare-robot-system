@@ -1,0 +1,10 @@
+scene,n,fps,detected,posture,conf,frame_conf,variant,torso,det_rate,lying_rate,lying_ratio,cand_lying,quality,face_ok,infer_ms
+empty,36,7.2,False,unknown,,0.0,,,0.0,0.0,0.0,0.0,valid,False,81.4
+stand_50cm,41,8.2,True,standing,0.918,0.919,orig,88.9,1.0,0.0,0.0,0.0,valid,False,58.5
+stand_100cm,34,6.8,True,standing,0.845,0.824,orig,87.5,1.0,0.0,0.0,0.0,valid,True,81.0
+lying_side_50cm,35,7.0,True,lying,0.809,0.824,orig,7.5,1.0,1.0,1.0,1.0,valid,False,66.7
+lying_side_70cm,36,7.2,True,lying,0.914,0.914,cw,0.7,1.0,1.0,1.0,1.0,valid,True,95.9
+lying_back_side_50cm,39,7.8,True,lying,0.868,0.869,orig,5.8,1.0,1.0,1.0,1.0,valid,True,70.9
+lying_diag45_50cm,41,8.2,True,lying,0.861,0.864,orig,21.3,1.0,1.0,1.0,1.0,valid,True,61.8
+lying_headtoward_50cm,39,7.8,True,sitting,0.641,0.406,cw,87.3,1.0,0.0,0.0,0.0,valid,False,93.0
+lying_feettoward_50cm,38,7.6,True,sitting,0.867,0.868,orig,67.0,1.0,0.0,0.0,0.0,valid,False,59.5

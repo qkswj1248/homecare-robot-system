@@ -1,0 +1,6 @@
+boot_id 6f0e7ca2: heartbeat 1755개, seq 1~1845, 수신 구간 30.7분
+  seq 누락 구간 1개, 누락 개수 90, 역전 0
+    888 → 979 (90개 누락), 수신 공백 90.9s
+  수신 간격(5초 미만만): 평균 1.000s, 중앙 1.010s, 99% 1.058s, 최대 1.127s, 2초 초과 0개
+  ts→수신 지연: 중앙 13ms, 최대 75ms
+  mode {'idle': 1, 'patrol': 1754} | nav_state {'idle': 1, 'moving': 1465, 'arrived': 289} | room {None: 1, 'living': 911, 'bedroom': 843} | camera {'ok': 1755}

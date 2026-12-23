@@ -1,0 +1,5 @@
+# 가림 비교 실험 전용 덮어쓰기: 경로 A(좌표를 받고 가서 확인)만 잰다. 순찰 중 발견(경로 B)은 끈다
+tb3_robot:
+  ros__parameters:
+    path_b_enabled: false
+    ignore_after_end_sec: 60.0

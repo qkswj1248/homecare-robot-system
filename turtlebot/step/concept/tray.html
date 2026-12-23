@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>약 트레이 거치대 설계</title>
+<meta name="claude:search" content="소형 바퀴 로봇 윗판에 얹는 깔때기 트레이 거치대의 설계 검토 페이지. 위에서 본 그림과 옆에서 본 그림에 라이다 스캔 평면, 기둥이 만드는 그림자, 카메라 시야를 그리고, 받침 높이·기둥 수·굵기·깔때기 경사 슬라이더를 움직이면 가림 비율과 전체 높이가 다시 계산된다. 기구 설계안, 설정 변경, 실물 확인 목록을 함께 담은 도면형 페이지.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--ink:light-dark(#1b1f24,#e9ecef);--mute:light-dark(#5b636d,#9aa3ad);
+--body:light-dark(#3a4048,#aab2bc);--plate:light-dark(#eef0f2,#1d2228);--robot:light-dark(#2457d6,#6d96ff);--alert:light-dark(#d93a2b,#ff6a5a);
+--pill:#f2b705;--ok:light-dark(#0f7a64,#3fc7a6);--paper:light-dark(#f7f4ef,#171b20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-inline:max(4vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1{font-size:clamp(30px,4.2vw,46px);line-height:1.05;margin:0 0 10px}
+h2{font-size:clamp(21px,2.4vw,28px);line-height:1.15;margin:0 0 12px}
+.lead{font-size:18px;max-width:66ch;margin:0}
+.lead b{color:var(--robot)}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 22px;margin:22px 0 14px}
+label{display:grid;gap:2px;font-size:15px}
+label span{display:flex;justify-content:space-between}
+label output{font-weight:700;color:var(--robot);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:32px;accent-color:var(--robot)}
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.views{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--paper);border-radius:14px;padding:12px}
+figcaption{font-size:14px;color:var(--mute);padding:4px 4px 0}
+svg{display:block;width:100%;height:auto}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px}
+.nums div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.nums b{display:block;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.nums small{font-size:13px;color:var(--mute)}
+.bad b{color:var(--alert)}.good b{color:var(--ok)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}}
+ul{margin:0;padding-left:20px;display:grid;gap:7px}
+li::marker{color:var(--robot)}
+.q li::marker{color:var(--alert)}
+.alt{background:var(--paper)}
+code{font-size:14px;background:var(--plate);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+</style>
+</head>
+<body>
+<section class="band">
+<div class="wrap">
+<h1>약 트레이 거치대 설계</h1>
+<p class="lead">라이다 위로 <b>기둥 4개로 띄운 판</b>에 깔때기를 얹는다. 기둥은 스캔 평면을 지나가지만 라이다에서 103~109mm라 <b>라이다 최소 측정 거리(120mm)보다 가깝다</b>. 혹시 모를 값은 최소 거리 설정 하나로 지운다. 코드는 바꾸지 않고, 모든 부품이 A1 mini 출력판(180mm)에 들어간다.</p>
+<div class="ctl">
+<label for="hb"><span>판 바닥 높이 <output id="o-hb"></output></span><input id="hb" type="range" min="145" max="200" step="1" value="155"></label>
+<label for="np"><span>기둥 수 <output id="o-np"></output></span><input id="np" type="range" min="3" max="4" step="1" value="4"></label>
+<label for="pd"><span>기둥 굵기 <output id="o-pd"></output></span><input id="pd" type="range" min="6" max="14" step="1" value="8"></label>
+<label for="fa"><span>깔때기 벽 경사 <output id="o-fa"></output></span><input id="fa" type="range" min="25" max="50" step="1" value="35"></label>
+</div>
+<div class="views">
+<figure><svg id="top" viewBox="0 0 440 420" role="img" aria-label="위에서 본 로봇과 트레이, 라이다 그림자"></svg><figcaption>위에서 본 모습 · 앞쪽이 오른쪽 · 빨간 부채꼴이 기둥이 가리는 라이다 방향</figcaption></figure>
+<figure><svg id="side" viewBox="0 0 440 420" role="img" aria-label="옆에서 본 로봇, 스캔 평면, 깔때기, 카메라 시야"></svg><figcaption>옆에서 본 모습 · 점선이 라이다 스캔 평면(132mm) · 파란 부채꼴이 카메라 세로 시야</figcaption></figure>
+</div>
+<div class="nums" id="nums"></div>
+<p class="note">치수 출처: ROS <code>turtlebot3_description</code>의 Waffle Pi STL·URDF(바닥 기준 mm). 시각화용 모델이라 프린트 전에 실물로 윗판 구멍 위치·라이다 높이 2~3곳을 잰다. 약 블록은 25mm 정육면체로 가정.</p>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap cols">
+<div>
+<h2>왜 이 구조인가</h2>
+<ul>
+<li><b>위로 띄울 수밖에 없다.</b> 윗판 한가운데(x −97~−3mm)를 라이다가 차지하고, 꼭대기가 141mm다. 판 바닥은 그보다 10mm 이상 높게 둔다.</li>
+<li><b>받침은 반드시 스캔 평면을 지난다.</b> 윗판(119mm)에서 판(155mm)으로 가는 어떤 받침도 132mm를 지나간다. 그러니 줄일 것은 개수와 굵기다. 8mm 기둥 4개면 360° 중 약 5%만 가린다.</li>
+<li><b>기둥은 라이다 머리 바로 바깥, 약 0.1m에 있다.</b> 라이다는 원래 0.12m보다 가까운 것은 못 잰다. 그래도 0.2m 안쪽을 무시하게 설정해 두면 기둥이 장애물로 찍힐 일이 없다. 로봇은 벽에서 0.35m 이상 떨어져 다니므로(팽창 반경) 잃는 정보가 없다.</li>
+<li><b>앞쪽 ±30°는 비워 둔다.</b> 앞 기둥은 라이다 기준 약 ±43° 방향이다. 도킹 멈춤(앞쪽 거리)에 쓰는 정면 구간이 깨끗하다.</li>
+<li><b>카메라를 가리지 않는다.</b> 판 앞 끝(25mm)이 카메라(76mm)보다 뒤에 있어서, 위로 20° 퍼지는 시야에 걸리지 않는다. 앞 기둥은 카메라 기준 옆뒤쪽이라 화면에 안 나온다.</li>
+<li><b>무게중심이 몸 한가운데다.</b> 트레이 중심을 몸 중심(x −60mm)에 맞췄다. 한쪽으로 내미는 뒤쪽 받침안보다 흔들림이 적고, Dobot이 놓을 점도 로봇 한가운데라 도킹 방향과 상관없다.</li>
+<li><b>깔때기 35°.</b> PLA끼리 마찰로 블록이 미끄러지려면 경사가 대략 25° 이상이어야 한다. 35°면 여유가 있고, 높이도 46mm로 낮다.</li>
+</ul>
+</div>
+<div>
+<h2>설정으로 바꾸는 것</h2>
+<ul>
+<li>SLAM: <code>min_laser_range: 0.2</code> (slam_toolbox)</li>
+<li>위치 추정: <code>laser_min_range: 0.2</code> (AMCL)</li>
+<li>costmap: <code>obstacle_min_range: 0.2</code>, <code>raytrace_min_range: 0.2</code> (obstacle_layer 의 scan 관측원)</li>
+<li>도킹 멈춤은 원래 <code>/scan</code>의 정면 ±15°만 보므로 영향이 없다.</li>
+</ul>
+<h2 style="margin-top:22px">실물에서 확인할 것</h2>
+<ul class="q">
+<li>윗판 구멍 위치: 기둥 4곳을 실제 구멍에 맞춰 옮긴다(±10mm는 결과에 거의 영향 없음).</li>
+<li>라이다 꼭대기 높이와 회전부 지름: 판 바닥이 닿지 않는지.</li>
+<li>약 블록 크기: 출구(40mm)와 컵을 블록에 맞춘다.</li>
+<li>Dobot이 놓을 높이: 깔때기 위 끝(약 225mm)에 팔이 닿는지.</li>
+<li>프린트: 모든 부품이 A1 mini(180×180mm)에 들어간다. 깔때기는 거꾸로(입구를 바닥에) 놓으면 서포트 없이 뽑힌다.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const el=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+// 로봇 치수 (mm, 바닥·base_footprint 기준, +x 앞)
+const SCX=-64,BODY={x0:-197,x1:77,y:139,top:119},LID={cx:-50,cy:0,w:94,d:69,z0:102,z1:141,scan:132},CAM={x:76,z:103,v:41,h:54};
+const PLATE={x0:-145,x1:25,y:85,t:4},OUT=40,TOP=170,CUP=20;
+const POSTS4=[[15,75],[15,-75],[-135,75],[-135,-75]],POSTS3=[[15,0],[-135,75],[-135,-75]];
+function draw(){
+ const hb=+$('hb').value,np=+$('np').value,pd=+$('pd').value,fa=+$('fa').value;
+ $('o-hb').textContent=hb+'mm';$('o-np').textContent=np+'개';$('o-pd').textContent=pd+'mm';$('o-fa').textContent=fa+'°';
+ const posts=np===4?POSTS4:POSTS3,fh=(TOP-OUT)/2*Math.tan(fa*Math.PI/180),rim=hb+PLATE.t+CUP+fh;
+ const sh=posts.map(([x,y])=>{const dx=x-SCX,dy=y,d=Math.hypot(dx,dy);return{a:Math.atan2(dy,dx),w:2*Math.atan(pd/2/d),d}});
+ const blocked=sh.reduce((s,p)=>s+p.w,0)/(2*Math.PI),maxd=Math.max(...sh.map(p=>p.d)),front=Math.min(...sh.map(p=>Math.abs(p.a)))*180/Math.PI;
+ // 위에서 본 그림: 1mm = 1.25px, 중심 (-60,0)
+ const t=$('top');t.innerHTML='';const k=1.25,TX=x=>220+(x+60)*k,TY=y=>210-y*k;
+ el(t,'circle',{cx:TX(SCX),cy:TY(0),r:200*k,fill:'none',stroke:'var(--mute)','stroke-dasharray':'4 6'});
+ el(t,'text',{x:TX(SCX)+6,y:TY(0)-200*k+16,'font-size':12,fill:'var(--mute)'}).textContent='0.2m 무시 반경';
+ el(t,'rect',{x:TX(BODY.x0),y:TY(BODY.y),width:(BODY.x1-BODY.x0)*k,height:2*BODY.y*k,rx:14,fill:'var(--plate)',stroke:'var(--body)','stroke-width':2});
+ for(const s of sh){const R=200*k,a0=s.a-s.w/2,a1=s.a+s.w/2,cx=TX(SCX),cy=TY(0);
+  el(t,'path',{d:`M${cx} ${cy}L${cx+R*Math.cos(a0)} ${cy-R*Math.sin(a0)}A${R} ${R} 0 0 0 ${cx+R*Math.cos(a1)} ${cy-R*Math.sin(a1)}Z`,fill:'var(--alert)','fill-opacity':.35})}
+ el(t,'path',{d:`M${TX(CAM.x)} ${TY(0)}l${170*Math.cos(.47)} ${-170*Math.sin(.47)}A170 170 0 0 1 ${TX(CAM.x)+170*Math.cos(.47)} ${TY(0)+170*Math.sin(.47)}Z`,fill:'var(--robot)','fill-opacity':.14});
+ el(t,'rect',{x:TX(PLATE.x0),y:TY(PLATE.y),width:(PLATE.x1-PLATE.x0)*k,height:2*PLATE.y*k,rx:6,fill:'none',stroke:'var(--pill)','stroke-width':2,'stroke-dasharray':'6 4'});
+ el(t,'rect',{x:TX(-60-TOP/2),y:TY(TOP/2),width:TOP*k,height:TOP*k,rx:4,fill:'var(--pill)','fill-opacity':.18,stroke:'var(--pill)','stroke-width':3});
+ el(t,'rect',{x:TX(-60-OUT/2),y:TY(OUT/2),width:OUT*k,height:OUT*k,fill:'none',stroke:'#7a5b00','stroke-width':2});
+ el(t,'ellipse',{cx:TX(LID.cx),cy:TY(0),rx:LID.w/2*k,ry:LID.d/2*k,fill:'var(--body)'});
+ el(t,'text',{x:TX(LID.cx),y:TY(0)+4,'text-anchor':'middle','font-size':12,fill:'var(--bg)'}).textContent='라이다';
+ el(t,'rect',{x:TX(CAM.x)-6,y:TY(0)-10,width:10,height:20,fill:'var(--robot)'});
+ el(t,'text',{x:TX(CAM.x)+8,y:TY(0)+30,'font-size':12,fill:'var(--robot)'}).textContent='카메라';
+ for(const[x,y]of posts)el(t,'circle',{cx:TX(x),cy:TY(y),r:pd/2*k+1,fill:'var(--alert)'});
+ el(t,'text',{x:TX(-60),y:TY(-TOP/2)+18,'text-anchor':'middle','font-size':12,fill:'var(--ink)'}).textContent='깔때기 입구 170×170';
+ el(t,'text',{x:TX(BODY.x1)+6,y:TY(0)-60,'font-size':13,fill:'var(--mute)'}).textContent='앞 →';
+ // 옆에서 본 그림: 1mm = 1.2px, 바닥 y=380
+ const s=$('side');s.innerHTML='';const q=1.2,SX=x=>230+(x+60)*q,SZ=z=>380-z*q;
+ el(s,'line',{x1:0,y1:SZ(0),x2:440,y2:SZ(0),stroke:'var(--body)','stroke-width':3});
+ el(s,'rect',{x:SX(BODY.x0),y:SZ(BODY.top),width:(BODY.x1-BODY.x0)*q,height:(BODY.top-10)*q,rx:8,fill:'var(--plate)',stroke:'var(--body)','stroke-width':2});
+ for(const wx of[0])el(s,'circle',{cx:SX(wx),cy:SZ(33),r:33*q,fill:'var(--body)'});
+ el(s,'rect',{x:SX(LID.cx-LID.w/2),y:SZ(LID.z1),width:LID.w*q,height:(LID.z1-LID.z0)*q,rx:6,fill:'var(--body)'});
+ el(s,'line',{x1:0,y1:SZ(LID.scan),x2:440,y2:SZ(LID.scan),stroke:'var(--alert)','stroke-dasharray':'5 5'});
+ el(s,'text',{x:6,y:SZ(LID.scan)-6,'font-size':12,fill:'var(--alert)'}).textContent='스캔 평면 132';
+ const vz=CAM.v/2*Math.PI/180;
+ el(s,'path',{d:`M${SX(CAM.x)} ${SZ(CAM.z)}l${200} ${-200*Math.tan(vz)}l0 ${400*Math.tan(vz)}Z`,fill:'var(--robot)','fill-opacity':.14});
+ el(s,'rect',{x:SX(CAM.x)-6,y:SZ(CAM.z)-8,width:8,height:16,fill:'var(--robot)'});
+ const px=[...new Set(posts.map(p=>p[0]))];
+ for(const x of px)el(s,'rect',{x:SX(x)-pd/2*q,y:SZ(hb),width:pd*q,height:(hb-BODY.top)*q,fill:'var(--alert)'});
+ el(s,'rect',{x:SX(PLATE.x0),y:SZ(hb+PLATE.t),width:(PLATE.x1-PLATE.x0)*q,height:PLATE.t*q,fill:'var(--pill)'});
+ const cb=hb+PLATE.t;
+ el(s,'path',{d:`M${SX(-60-OUT/2)} ${SZ(cb)}V${SZ(cb+CUP)}L${SX(-60-TOP/2)} ${SZ(cb+CUP+fh)}M${SX(-60+OUT/2)} ${SZ(cb)}V${SZ(cb+CUP)}L${SX(-60+TOP/2)} ${SZ(cb+CUP+fh)}`,fill:'none',stroke:'var(--pill)','stroke-width':4,'stroke-linejoin':'round'});
+ el(s,'rect',{x:SX(-60-12.5),y:SZ(cb+25),width:25*q,height:25*q,rx:3,fill:'var(--pill)',stroke:'#7a5b00'});
+ el(s,'line',{x1:SX(-60+TOP/2)+8,y1:SZ(rim),x2:SX(-60+TOP/2)+40,y2:SZ(rim),stroke:'var(--mute)'});
+ el(s,'text',{x:SX(-60+TOP/2)+10,y:SZ(rim)-6,'font-size':12,fill:'var(--mute)'}).textContent=Math.round(rim)+'mm';
+ el(s,'text',{x:SX(LID.cx+LID.w/2)+4,y:SZ(LID.z1)+2,'font-size':12,fill:'var(--mute)'}).textContent='라이다 141';
+ // 수치
+ const gap=hb-LID.z1;
+ const N=[[gap+'mm','판 바닥과 라이다 사이 틈',gap>=10],[(blocked*100).toFixed(1)+'%','라이다 360° 중 기둥이 가리는 비율',blocked<0.05],
+  [Math.round(maxd)+'mm','가장 먼 기둥까지 거리 (200 안이면 설정으로 지움)',maxd<200],[Math.round(front)+'°','정면에서 가장 가까운 기둥 방향 (도킹 구간 ±30° 밖)',front>30],
+  [Math.round(rim)+'mm','깔때기 위 끝 높이 (Dobot이 놓을 높이)',rim<=260],[Math.round(fh)+'mm','깔때기 높이',true]];
+ $('nums').innerHTML=N.map(([v,l,ok])=>`<div class="${ok?'good':'bad'}"><b>${v}</b><small>${l}</small></div>`).join('')}
+for(const id of['hb','np','pd','fa'])$(id).addEventListener('input',draw);
+draw();
+}
+</script>
+</body>
+</html>

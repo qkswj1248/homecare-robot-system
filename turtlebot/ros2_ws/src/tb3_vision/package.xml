@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>tb3_vision</name>
+  <version>0.1.0</version>
+  <description>YOLO Pose(회전 추론) 자세 판정 → /person_observation, 녹화 영상 입력 노드</description>
+  <maintainer email="turtlebot@example.com">turtlebot</maintainer>
+  <license>Apache-2.0</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <!-- torch(CUDA)·ultralytics·opencv-python 은 pip 사용자 설치 (step4.md 참고). XML 주석 안에는 하이픈 두 개를 쓸 수 없음 -->
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

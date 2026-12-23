@@ -1,0 +1,5 @@
+# 시뮬 독 대기 시험 (DEMO_IDLE=dock bash tools/sim/demo.sh up): sim_overrides.yaml 위에 덮어씀
+tb3_robot:
+  ros__parameters:
+    idle_behavior: dock
+    ignore_after_end_sec: 60.0           # sim_overrides.yaml 과 같은 이유

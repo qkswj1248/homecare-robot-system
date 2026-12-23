@@ -1,0 +1,17 @@
+[   2.3s] 로봇 독 대기 운영 중 OK
+[  17.8s] 마네킹 lying_side (-0.6, 0.6) yaw=0.75 z=0.0 → OK
+[  20.8s] [자막] 책장 뒤 바닥에 인형 배치 · 로봇 카메라로 직접 탐색
+[  22.3s] [자막] 응급 시작 evt-20261215-7502: source=simulation, severity=suspected → 관제 화면 알림 (영상은 아직 없음)
+[  52.5s] [자막] 관찰 위치 1 · 책장 앞에서 탐색
+[  60.6s] [자막] 첫 관찰 위치부터 실시간 송출 · http://localhost:8889/evt-20261215-7502/
+[  86.8s] [자막] 관찰 위치 2 · 다른 방향에서 재탐색
+[  88.8s] [자막] 시점을 바꿔 사람 발견
+[  88.8s] [자막] 실시간 영상: arrived 때 시작(기대 arrived), rec_led=True, 송출 중 → 윈도우 브라우저에서 http://localhost:8889/evt-20261215-7502
+[  88.8s] [자막] 사람 확인: evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[  99.8s] [자막] 현장 사진 전송 끝: {'total': 1, 'reason': None}
+[ 107.8s] [자막] 담당자가 관제 화면에서 응급 해제 → end_emergency
+[ 109.8s] occluded end_emergency → completed None, mode=idle event_id=None OK
+[ 109.9s] [자막] 순찰 복귀 OK (rec_led 소등=True). 이벤트: emergency_started → arrived → arrived → person_found → assessment_updated → capture_done → emergency_ended
+[ 115.3s] [자막] 첫 도착과 발견 위치 간격 0.50m · 시야 자료 /tmp/tmp.h8SOdIXi4q/out/occluded/20261215-205247
+[ 132.4s] occluded OK · 가림 후 재발견=True, HOME=True
+[ 132.4s] === 결과 {'occluded': True}

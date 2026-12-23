@@ -1,0 +1,7 @@
+# 시뮬 시험 전용 덮어쓰기 (robot.launch.py extra_params:=). 실제 운영 값은 ros2_ws/src/tb3_core/config/robot.yaml
+tb3_robot:
+  ros__parameters:
+    # 장면들이 같은 마네킹 자리를 다시 쓰므로, 관제 종료 뒤 무시 시간을 운영값(1800초)보다 짧게.
+    # 장면은 end_emergency 직후 마네킹을 지우므로 재신고를 막는 데는 60초면 충분
+    # (300초일 때 B3 종료 뒤 같은 자리의 B2 가 무시됨, 12/13)
+    ignore_after_end_sec: 60.0

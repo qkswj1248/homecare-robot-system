@@ -1,0 +1,163 @@
+# 로봇 코어 노드 설정 (ros2 launch tb3_core robot.launch.py 가 읽음)
+# 실제 서버 연결 시 server_url 만 바꾸면 된다. 토큰은 여기 적지 말고 환경변수 TB3_SERVER_TOKEN 권장
+tb3_robot:
+  ros__parameters:
+    robot_id: tb3-01
+    map_id: home-01
+    timezone: Asia/Seoul
+    server_url: http://127.0.0.1:8080      # Mock 서버(같은 PC). 실서버: http://<서버 IP>:<포트>
+    token: dev-token                       # TB3_SERVER_TOKEN 이 있으면 그 값을 씀
+    heartbeat_period: 1.0                  # 초 (명세: 1~2초)
+    http_timeout: 1.0                      # 초. 주기보다 길면 다음 heartbeat 가 밀림
+
+    patrol_rooms: [living, bedroom]        # 순찰 순서 (home-01_rooms.yaml 의 room_goals 이름)
+    dwell_sec: 5.0                         # 도착 후 머무는 시간 (Step 4 이후 이 동안 관찰)
+    retry_wait_sec: 3.0                    # 이동 실패 시 다음 지점으로 넘어가기 전 대기
+    go_to_timeout: 90.0
+    autostart_patrol: true                 # NAV2·위치 추정이 준비되면 자동으로 순찰 시작
+    idle_behavior: patrol                  # patrol: 평소 순찰 / dock: 평소 HOME 벽 앞 대기 (12/15 ArUco+라이다). 목표는 rooms 파일 dock.front
+    # ---- HOME(독) 진입·이탈 (tb3_core/dock.py + aruco.py). 평평한 벽 ArUco 마커 정렬 + 정면 라이다 정지
+    dock_approach_speed: 0.04              # 저속 직진 m/s (0.03~0.05)
+    dock_stop_dist: 0.18                   # 라이다 정면 거리 < 이 값이 2프레임 → 정차 (앞범퍼·카메라에서 벽까지 약 4.7cm)
+    dock_stop_confirm: 2
+    dock_min_forward: 0.15                 # 시작점 대비 최소 전진 거리 (평평한 벽 HOME: dock.front 에서 약 0.36m 전진, NAV2 오차 감안)
+    dock_max_forward: 0.75                 # 전진 최대 허용 거리 (넘으면 overshoot)
+    dock_timeout: 35.0                     # 진입 전체 상한 s
+    dock_undock_dist: 0.38                 # 이탈 후진 거리 (벽 앞 y≈-0.81 에서 costmap 자유 구역 y≈-0.43 까지 직선 후진)
+    dock_undock_timeout: 12.0              # 0.38m / 0.05m/s = 7.6s + 가속 여유
+    dock_align_tol: 0.05                   # 진입 전 마커(또는 벽) 방향 맞춤 허용 오차 (rad)
+    dock_align_timeout: 10.0               # 넘었을 때 오차가 dock_align_max_err(0.35) 안이면 진입, 아니면 실패
+    dock_align_max_err: 0.35
+    dock_heading_gain: 2.5                 # 직진 중 벽 수직 방향 유지 게인 (rad/s per rad)
+    dock_heading_max_w: 0.35
+    dock_line_gain: 5.0                    # 진입: ArUco 마커 중심선 옆 오차 1m 당 atan(5.0) 만큼 꺾음
+    dock_line_max_turn: 0.50
+    dock_aruco_enabled: true               # 진입(align·entering) 동안만 카메라로 HOME ArUco 마커를 읽어 중앙 정렬 (정차 즉시 구독 해제)
+    dock_aruco_id: 0                       # DICT_4X4_50 마커 ID
+    dock_aruco_size: 0.08                  # 검은 마커 외곽 정사각형 한 변 길이 (m, 8cm)
+    dock_aruco_min_dist: 0.24              # 카메라 편심(4.7cm)으로 좌측 잘림이 생기기 전(zc≈17cm) 수직 축으로 직진 마무리
+    dock_aruco_stale_sec: 0.45             # 마지막 마커 검출 유효 시간 (s)
+    dock_wall_sector_deg: 30.0             # 평평한 정면 벽 수직 각도를 잴 라이다 섹터 폭 (deg)
+    dock_hold_tol: 0.06                    # 정차 중 벽 수직 오차가 이보다 크면(약 3.4°) 제자리 보정. 15° 돌면 앞 모서리~벽 약 1.3cm
+    dock_hold_stop_tol: 0.02               # 보정 회전은 오도메트리 yaw 로 닫고, 목표까지 이 안이거나 지나치면 멈춘다
+    dock_hold_settle_sec: 1.0              # 멈춘 뒤 다시 시작하기 전 대기 (라이다 5Hz 로 닫으면 늦어서 ±0.06 왕복, 12/15)
+    dock_hold_sector_deg: 80.0             # 정차 중 벽 각도 라이다 섹터. 30° 는 0.16m 에서 벽 위 점이 ±4cm 라 잡음 ±0.1rad (12/15 시뮬 진동)
+    dock_side_deg: [45.0, 100.0]           # (폴백용) 홈 형태일 때 좌우 거리 라이다 범위
+    dock_center_zone: 0.40
+    dock_handoff_dist: 0.0                 # NAV2 이동 중 독 앞 이만큼 안에 들면 바로 독 정렬로 (m, 0 = 도착까지 기다림). 실물은 real_overrides
+    dock_retry_sec: 15.0                   # 진입 실패 뒤 재시도 간격 (s)
+    # ---- 복약 배달 (tb3_core/medication.py MedicationConfig, 할머니 자리는 rooms 파일 med_spot)
+    med_approach_dist: 0.7                 # 할머니 자리에서 정차할 거리 (m)
+    med_max_approach_tries: 3              # 접근점 후보 최대 시도 수 (모두 실패 시 aborted)
+    med_settle_sec: 1.5                    # 도착·회전 정지 후 흔들린 영상 판단 보류 (s)
+    med_look_sec: 4.0                      # 한 자리에서 사람을 찾는 시간 (s)
+    med_found_frames: 3                    # 사람 확인 연속 검출 tick 수
+    med_person_conf: 0.55                   # 사람 검출 최소 확신도
+    med_spin_speed: 0.5                    # 미발견 시 제자리 360° 탐색 각속도 (rad/s)
+    med_spin_timeout_factor: 1.6           # 2π / med_spin_speed × 이 값 경과 시 회전 종료
+    med_wait_sec: 15.0                     # 음성 안내(delivered) 뒤 약을 꺼내 가길 기다리는 시간 (s)
+    med_voice_clip: med_reminder           # 사람 확인 시 발행할 복약 알림 클립 키 (tb3_pi pi_io.yaml)
+    speech_topic: /tb3/speech              # 음성 클립 키 발행 토픽 (Pi 의 tb3_pi speech_node 가 재생)
+    dispatch_notice_sources: [simulation, activity_alarm]   # 출동 음성 고지를 낼 응급 source 목록 (경로 B·재시작 복구 제외)
+    dispatch_notice_clip: dispatch_notice                   # 출동 음성 고지 클립 키 (interface H절)
+
+    battery_topic: /battery_state          # 실물 turtlebot3_node 가 OpenCR 전압 측정값으로 발행. 시뮬엔 없음 → battery null
+    battery_empty_v: 11.0                  # percentage 가 비어 오면 전압을 이 범위로 환산 (3S LiPo)
+    battery_full_v: 12.6
+    camera_topic: /camera/camera_info      # 카메라 생존 확인용 (가벼운 토픽). 실물은 Pi 카메라 노드 토픽으로
+    camera_msg_type: camera_info           # camera_info / compressed / raw
+    camera_stale_sec: 3.0
+
+    # ---- Step 5: 응급 시작 (경로 A·B)
+    event_id_file: ~/.tb3/event_ids.json   # evt-YYYYMMDD-NNNN 날짜별 마지막 번호 (재시작해도 이어서 발급)
+    approach_dist: 0.7                     # 경로 A: 좌표에서 이만큼 떨어진 접근점으로 (Step 6 에서 빈 곳 고르기)
+    path_b_enabled: true
+    camera_height: 0.107                   # 바닥 투영용 카메라 위치 (base_footprint 기준 m). 시뮬 waffle 값, 실물은 12/21 실측
+    camera_x: 0.069
+    camera_y: -0.047
+    camera_hfov: 0.942                     # Pi 카메라 약 54°
+    camera_yaw: 0.0                        # 카메라 좌우 틀어짐 (rad, + 왼쪽). 실물 값은 tools/real/real_overrides.yaml
+    camera_pitch: 0.0                      # 카메라 기울기 (rad, + 아래)
+    zone_margin: 0.20                      # 누워도 되는 구역(home-01_rooms.yaml) 여유폭, 투영 오차 흡수
+    settle_sec: 2.5                        # 멈춘 뒤 판단 보류 (흔들린 프레임·activity 창 비우기)
+    observe_sec: 10.0                      # 바닥 누움 + 키포인트 불변 이만큼 → emergency_started
+    observe_timeout_sec: 30.0              # 한 자리 관찰 상한 → 다시 보기, 다 쓰면 바닥 누움 합계 10초 이상이면 suspected 신고
+    lost_sec: 3.0                          # 관찰 중 사람을 이만큼 못 보면 포기
+    not_lying_sec: 4.0                     # 누움이 아닌 자세가 이만큼 이어지면 다른 각도로 다시 보기
+    max_repositions: 2
+    reposition_dists: [0.8, 0.55]          # 다시 보기 지점: 사람에서 이 거리들 (아레나가 좁아 두 가지)
+    reposition_angles_deg: [90.0, -90.0, 60.0, -60.0, 120.0, -120.0]   # 지금 보는 방향에서 돌릴 각도 (90° 우선)
+    wall_clearance: 0.25                   # 다시 보기 지점은 방 경계에서 이만큼 안쪽
+    ignore_radius: 0.6                     # 응급 아님으로 판단한 자리 둘레
+    ignore_sec: 60.0                       #   … 를 이 시간 동안 다시 보지 않음
+    ignore_after_end_sec: 1800.0           # end_emergency 후 그 자리 무시 시간 (관제가 닫음 → 길게, 12/13 결정 13번)
+                                           #   그 자리에서 앉거나 선 사람을 본 뒤 다시 확정 누움이면 새 낙상으로 봄
+    repeat_dismiss_n: 3                    # 같은 자리 '판단 못 하고 지나감'이 이만큼 쌓이면 suspected(repeated_unconfirmed)
+    repeat_dismiss_window_sec: 600.0
+    cannot_get_up_sec: 60.0                # 바닥 누움 + 움직임 → 이만큼이면 suspected (12/13 결정 12번, 움직임 ≠ 괜찮음)
+    posture_recover_sec: 3.0               # 누움을 본 뒤 앉음·서 있음이 이만큼 이어지면 자세 회복 → dismiss
+    lying_observe_timeout_sec: 80.0        # 바닥에서 움직이는 걸 봤을 때 한 자리 관찰 상한
+    incident_max_resume_sec: 3600.0        # 응급 중 재시작: 저장된 응급이 이보다 오래됐으면 이어 가지 않고 닫음 (12/13 결정 10번)
+    odom_topic: /odom                      # 관찰 시 '정말 멈췄는지' 확인 (이동 취소 후에도 2초 넘게 조금씩 돎)
+    cmd_vel_topic: /cmd_vel                # 관찰 시작 때 0 속도를 1초 보냄
+    still_lin: 0.01
+    still_ang: 0.4              # 시뮬 로봇은 명령 없이도 0.05~0.37rad/s 로 돎(캐스터 마찰 0 으로도 안 고쳐짐) → 비전이 회전 보정, 확실한 회전만 관찰 재시작
+    face_deadband: 0.08         # 관찰 중 사람 방향 유지 (rad). 시뮬 로봇이 정지 후에도 돌아 사람이 화면 밖으로 밀려나던 문제
+    face_gain: 1.0
+    face_max_w: 0.06            # still_ang 아래 (보정 회전이 관찰을 끊지 않게). 0.3 이면 AMCL 방향 튐에 크게 반응해 대기 반복
+    # 끼임 (stuck.py): 명령은 있는데 stall_sec 동안 안 움직임 → 뒤가 비면 후진 10cm, 막혔으면 제자리 회전 → 하던 일 계속
+    stall_sec: 3.0
+    scan_topic: /scan
+    recover_back_speed: 0.05
+    recover_sec: 2.0
+    recover_turn_speed: 0.6
+    stuck_max: 3                # 연속 끼임 또는 순찰 연속 실패 이만큼 → mode=error (heartbeat modules.navigation=error)
+    stuck_retry_sec: 60.0
+    virtual_obstacle_topic: /virtual_obstacles   # 사람 추정 위치를 NAV2 가상 장애물로 (nav2_params obstacle_layer.person)
+    person_obstacle_radius: 0.15
+    moved_min_sec: 1.0                     # activity=moving 이 이만큼 이어져야 '움직임' → 응급 아님
+    approach_if_farther: 1.0               # 사람까지 이보다 멀면 다가가서 관찰 (멀면 작게 찍혀 키포인트 떨림이 커짐)
+    observe_dist: 0.7                      #   … 사람에서 이 거리까지
+
+    # ---- Step 6: 접근 정차·사람 확인·사진·영상
+    costmap_topic: /global_costmap/costmap # 접근점이 빈 곳인지 확인 (0~100, 99 = 로봇이 벽에 닿음)
+    approach_max_cost: 50                  # 접근점 비용 상한. 빈 점이 없으면 98 까지 완화
+    approach_tries: 3                      # 첫 접근점 후보 수 (nav_failed 마다 다음 후보)
+    search_dist: 1.0                       # 사람이 안 보이면: 360° 탐색 뒤 좌표 반경 이 거리 접근점
+    search_points: 2                       #   … 이만큼 → 그래도 없으면 person_not_found
+    look_sec: 4.0                          # 한 자리에서 사람을 찾는 시간
+    spin_speed: 0.5                        # 360° 탐색 각속도 rad/s
+    assess_sec: 3.0                        # 확인 뒤 자세가 바뀐 채 이만큼 → assessment_updated
+    photo_extra_max: 2                     # 시점 바꾸기 최대 자리 수 (12/13 결정 2곳·60초, suspected 이거나 얼굴 사진 없을 때만, 끝나면 가장 잘 보인 자리로 복귀)
+    photo_total_sec: 60.0                  # 촬영 전체 상한 (명세)
+    photo_first_wait_sec: 6.0              # 첫 자리에서 얼굴 보이는 사진 기다림 (없으면 얼굴 없는 최고 신뢰도 사진)
+    photo_spot_wait_sec: 5.0
+    photo_dists: [0.7, 0.5]                # 추가 각도 자리 거리. 0.7 이 막히면 0.5 (전신 포기하고 근접)
+    capture_topic: /vision/capture/compressed
+    outbox_db: ~/.tb3/outbox.db           # Step 7: ACK 안 된 이벤트·사진 SQLite 영속 큐 (재시작해도 남아 순서대로 재전송)
+    outbox_max_age_sec: 86400.0            #   … 하루 넘게 못 보낸 항목은 포기
+    capture_retry_window_sec: 30.0         # 사진: 30초 빠른 재시도(422 = event_id 미등록 포함) → 로컬 큐 보관
+    capture_kept_retry_sec: 30.0           #   … 보관 사진 재시도 간격 (이벤트 전송이 다시 되면 즉시)
+    stream_enabled: true
+    stream_topic: /camera/image_raw        # 시뮬 raw. 실물 Pi: /camera/image_raw/compressed + stream_msg_type compressed
+    stream_msg_type: raw
+    ffmpeg: ~/tb3_tools/ffmpeg             # tools/sim/install_stream_tools.sh 로 설치 (sudo 불필요)
+    rtsp_base: rtsp://127.0.0.1:8554       # MediaMTX (노트북). 관제 WebRTC: http://<노트북>:8889/<stream_id>
+    stream_fps: 10
+
+    # ---- 애매한 경우에만 VLM 보조 판단 (TEAM_SHARED/vlm_ambiguity_plan.md). 비대칭: 신고·더 보기 쪽으로만 바꿈
+    vlm_enabled: false                     # 실물에서 문제가 생기면 끄기만 하면 됨
+    vlm_url: http://127.0.0.1:8090         # llama-server (tools/vlm/serve.sh)
+    vlm_timeout_sec: 3.0                   # 넘으면 버리고 규칙 결과
+    vlm_max_calls_per_spot: 2              # 후보 한 자리당 최대 호출 수 (같은 시점 중복 호출 없음)
+    vlm_fast_suspect: true                 # YOLO 누움 후보 + 같은 시점 VLM '바닥에 누운 사람' → 다시 보기 없이 suspected 신고
+    vlm_candidate_stop: true               # 켜졌을 때 후보(0.30~0.55)+바닥 sitting/unknown 에서도 멈춰 묻기. VLM 이 아니라면 바로 순찰 (비교 실험 10절)
+    vlm_images: full                       # full(전체 한 장) / both / crop. both·crop 은 자른 가장자리를 frame_edge 가림으로 답함 (12/19)
+    vlm_camera_topic: ''                   # 빈 값 = stream_topic (실물은 real_overrides.yaml 의 압축 토픽)
+    vlm_camera_msg_type: ''
+    # 조명·촬영 LED (12/13 설계 결정 3번·4번). Bool 토픽 → 실물은 Pi GPIO LED 모듈 (구매 전)
+    night_light_enabled: true      # 경로 A + 야간(시간대 또는 영상 어두움)이면 조명 켜고 출동. 순찰 중에는 켜지 않음
+    night_start_hour: 22
+    night_end_hour: 6
+    light_topic: /tb3/light
+    rec_led_topic: /tb3/rec_led    # 응급 시작~종료 동안 켬 (촬영 중 표시)

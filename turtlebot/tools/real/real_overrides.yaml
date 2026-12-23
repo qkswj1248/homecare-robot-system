@@ -1,0 +1,26 @@
+# 실물 로봇 전용 덮어쓰기 (tools/real/up.sh 가 robot.launch.py extra_params:= 로 넣음)
+#   기준 값: ros2_ws/src/tb3_core/config/robot.yaml (시뮬 기준). 여기에는 실물에서 달라지는 값만 둔다.
+#   시연 PC 전용 값(server_url, idle_behavior)은 ~/tb3_demo/robot_demo.yaml 이 이 파일 뒤에 덮어씀.
+#   use_sim_time 은 launch 인자(use_sim_time:=false)로 끈다.
+tb3_robot:
+  ros__parameters:
+    # Pi 카메라는 Wi-Fi 대역 때문에 압축 영상만 받는다 (raw 640x480 30fps ≈ 27MB/s 로 Wi-Fi 포화)
+    camera_topic: /camera/image_raw/compressed   # 카메라 생존 확인
+    camera_msg_type: compressed
+    stream_topic: /camera/image_raw/compressed   # 응급 영상 송출 (ffmpeg → MediaMTX)
+    stream_msg_type: compressed
+    # 배터리: 실물 turtlebot3_node(OpenCR) 가 발행. 시뮬에는 없음
+    battery_topic: /battery_state
+    # 카메라 장착 보정 (12/21 실측: tools/real/calib_collect.py 37곳 촬영 → calib_solve.py). 각도는 라이다 기준
+    camera_x: 0.081
+    camera_y: -0.020
+    camera_height: 0.106
+    camera_hfov: 1.115        # 약 63.9° (Pi Camera v2). up.sh 가 비전 노드에도 넘김
+    camera_yaw: -0.0622       # 오른쪽으로 3.6° 틀어짐
+    camera_pitch: -0.0164     # 위로 0.9°
+    # HOME 마커: 실물은 10cm 인쇄본 (12/21 사용자가 자로 확인), 흰 여백 있음
+    dock_aruco_size: 0.10
+    dock_aruco_min_dist: 0.26 # 이보다 가까우면 화면에서 잘릴 수 있음 → 맞춰 둔 방향 그대로 라이다로 직진
+    dock_stop_dist: 0.18      # 벽면 밀착 정차. 라이다 약 0.163m 가 앞이 벽에 닿는 자리(12/21 실물 확인). 이때 카메라는 가려져 화면이 까맘
+    dock_handoff_dist: 0.07   # 독 앞 7cm 안이면 NAV2 방향 맞추기를 건너뛰고 마커 정렬로 (12/21 도착 뒤 약 15초 헤맴. NAV2 는 5cm 안에서 돌기 시작)
+    zone_margin: 0.10         # 침대 여유폭. 카메라 보정 뒤 오차가 수 cm 라 0.20 은 침대 옆 바닥 낙상까지 수면으로 봄 (12/21)

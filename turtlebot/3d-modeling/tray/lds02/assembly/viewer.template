@@ -1,0 +1,101 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waffle Pi • 트레이 조립 검토</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px 'Malgun Gothic',sans-serif;background:#f5f7fa;color:#172e3d}main{display:grid;grid-template-columns:310px 1fr;height:100dvh}aside{background:white;padding:30px 24px;border-right:1px solid #dce4ea;overflow:auto}small{color:#087370;font-size:11px;letter-spacing:1px;font-weight:700}h1{font-size:24px;letter-spacing:-1.5px;margin:9px 0 4px}h2{font-size:14px;margin:20px 0 8px}p{color:#586c79;line-height:1.65;font-size:13px;margin:6px 0 14px}hr{border:0;border-top:1px solid #e0e7ec;margin:18px 0}button{background:#fff;color:#264455;border:1px solid #d1dce3;border-radius:7px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}button:hover{background:#e4f1f1}button.on{background:#105c61;color:white;border-color:#105c61}label{display:flex;align-items:center;gap:9px;cursor:pointer;padding:6px 0;font-size:13px}input{accent-color:#0c7677}input[type=range]{width:100%;margin:10px 0}i{height:12px;width:12px;border-radius:3px;border:1px solid #0001}b{font-weight:600}section{position:relative;min-width:0;min-height:0;background:radial-gradient(#fff,#e8eef2);overflow:hidden}canvas{width:100%;height:100%;display:block;touch-action:none}nav{position:absolute;top:20px;left:20px;display:flex;gap:5px;flex-wrap:wrap}footer{position:absolute;bottom:18px;left:20px;right:20px;display:flex;justify-content:space-between;color:#476070;font-size:12px;pointer-events:none}.row{display:flex;align-items:center;justify-content:space-between}.note{border-radius:9px;background:#edf6f5;padding:12px 13px;margin-top:14px;line-height:1.7;font-size:12px;color:#28545b}.note b{display:block;font-size:14px}#stat{color:#0a7777;font-weight:bold}#warn{position:absolute;left:10%;top:38%;color:#b23820}a{color:#106764;text-decoration:none} @media(max-width:750px){main{display:flex;flex-direction:column-reverse;height:auto}section{height:55dvh;position:sticky;top:0;z-index:2}aside{padding:20px}nav{left:10px;top:10px}footer{font-size:10px;bottom:9px;left:10px}button{font-size:12px;padding:7px}}
+</style>
+<main><aside>
+<small>TURTLEBOT3  /  WAFFLE PI</small><h1>복약 트레이 조립도</h1><p>LDS-02 · 65 mm 기둥 4개 · M3 체결</p>
+<hr><div class="row"><b>분해 간격</b><span id="stat">조립 상태</span></div>
+<input id="spread" type="range" min="0" max="100" value="0" aria-label="분해 간격">
+<div class="row"><button id="close">조립</button><button id="open">분해</button><button id="inspect">체결부 확대</button></div>
+<h2>부품 표시</h2><div id="layers"></div>
+<hr><label><input type="checkbox" id="ghost">상판과 깔때기 반투명</label>
+<label><input type="checkbox" id="scan">스캔 평면과 기둥 그림자</label>
+<div class="note"><b>체결 간격 128 × 146 mm</b>앞뒤 128 · 좌우 146 · 관통홀 Ø3.7<br>판 아래 높이 65 · 깔때기 삽입 1.2<br>상판부터 입구까지 150.8 mm</div>
+<p>센서와 체결 부품은 간섭 검토용 근사 형상입니다. 순정 상판의 생략된 구멍 네 곳은 조립도 치수로 복원했습니다.</p>
+<a href="../mounting.pdf" target="_blank">체결 안내서 및 1:1 도면 ↗</a>
+</aside><section id="stage"><canvas id="cv"></canvas>
+<nav><button data-view="iso">입체</button><button data-view="front">정면</button><button data-view="side">측면</button><button data-view="top">위</button><button data-view="bottom">아래</button><button id="reset">초기화</button></nav>
+<div id="warn"></div><footer><span>드래그 회전 · 휠 확대 · 우클릭 이동</span><span>조립 검토용 / mm</span></footer></section></main>
+<script>window.onerror=function(msg){document.getElementById('warn').textContent='3D 표시 오류 · '+msg}</script>
+<script>/*LIBS*/</script>
+<script>
+const data=/*DATA*/;
+const $=id=>document.getElementById(id), T=THREE, scene=new T.Scene(), canvas=$('cv');
+const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const camera=new T.OrthographicCamera(-1,1,1,-1,1,5000);
+camera.up.set(0,0,1);
+const ctrl=new T.OrbitControls(camera,canvas);
+ctrl.minZoom=.35;ctrl.maxZoom=16;
+scene.add(new T.HemisphereLight(0xffffff,0xbcc7dc,.82));
+for(const [x,y,z,p] of [[600,-400,800,.81],[-500,350,200,.42],[100,300,-400,.23]]){
+ let l=new T.DirectionalLight(0xffffff,p);l.position.set(x,y,z);scene.add(l)
+}
+const groups={}, labels={base:'Waffle Pi 본체와 바퀴',sensor:'LDS-02 외형과 받침',post:'01   일체형 기둥 × 4',plate:'02   트레이 상판',bolt:'M3 × 85 볼트',fittings:'와셔와 너트',funnel:'03   깔때기'};
+const dz={base:0,sensor:0,post:52,plate:114,bolt:215,fittings:0,funnel:235};
+function unpack(a,Type){return new Type(Uint8Array.from(atob(a),x=>x.charCodeAt(0)).buffer)}
+for(let [name,label] of Object.entries(labels)){
+ let g=groups[name]=new T.Group();scene.add(g);
+ for(let [k,d] of Object.entries(data)){
+  if(!(k.startsWith(name)||(name==='base'&&['left','right'].includes(k))))continue;
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.BufferAttribute(unpack(d.v,Float32Array),3));
+  geo.setIndex(new T.BufferAttribute(unpack(d.t,Uint32Array),1));
+  const mesh=new T.Mesh(geo,new T.MeshStandardMaterial({color:d.color,roughness:.67,flatShading:true,side:T.DoubleSide}));
+  mesh.name=k;g.add(mesh);
+  if(['plate','post','funnel'].includes(name))mesh.add(new T.LineSegments(new T.EdgesGeometry(geo,24),new T.LineBasicMaterial({color:0x364552,transparent:true,opacity:.35})))
+ }
+ let row=document.createElement('label'),chk=document.createElement('input');chk.type='checkbox';chk.checked=true;
+ chk.onchange=()=>{g.visible=chk.checked;draw()};row.append(chk);let dot=document.createElement('i');dot.style.background=data[name]?.color||data[name+'0'].color;
+ row.append(dot,label);$('layers').append(row)
+}
+const plane=new T.Group();scene.add(plane);
+function sector(r0,r1,a,w,c,o,z){
+ const f=new T.Mesh(new T.RingGeometry(r0,r1,256,1,a,w),new T.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,side:T.DoubleSide}));f.position.set(-64,0,z);plane.add(f)
+}
+sector(36,205,0,2*Math.PI,0x168c99,.13,132);
+for(const x of [-64,64])for(const y of [-73,73]){
+ const a=Math.atan2(y,x),r=Math.hypot(x,y),t=Math.asin(4/r);sector(r,205,a-t,2*t,0xcd3a17,.65,132.2)
+}
+function draw(){renderer.render(scene,camera)}
+function resize(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,ratio=w/h;
+ const H=Math.max(440+2.25*(+$('spread').value),505/ratio);
+ Object.assign(camera,{left:-H*ratio/2,right:H*ratio/2,top:H/2,bottom:-H/2});
+ camera.updateProjectionMatrix();renderer.setSize(w,h,false);draw()
+}
+const dirs={iso:[1.1,-1.52,.96],front:[1,0,0],side:[0,-1,0],top:[0,-.0001,1],bottom:[0,-.0001,-1]};
+function view(v){
+ const focus=v==='focus', center=focus?new T.Vector3(0,-73,138):new T.Vector3(-64,0,123+1.15*$('spread').value);
+ ctrl.target.copy(center);camera.position.copy(center).add(new T.Vector3(...(dirs[v]||[1,-1,.15])).normalize().multiplyScalar(1200));
+ camera.zoom=focus?3.25:1;ctrl.update();resize()
+}
+function spread(val){
+ $('spread').value=val;
+ for(const [k,g] of Object.entries(groups))g.position.z=dz[k]*val/100;
+ for(const m of groups.fittings.children)m.position.z=(m.name.startsWith('fittingsTop')?165:-28)*val/100;
+ $('stat').textContent=val?val+'%':'조립 상태';
+ const z=123+1.15*val;camera.position.z+=z-ctrl.target.z;ctrl.target.z=z;ctrl.update();resize()
+}
+function ghost(){
+ for(const g of [groups.plate,groups.funnel])for(const m of g.children){
+ let on=$('ghost').checked;Object.assign(m.material,{transparent:on,opacity:on?.25:1,depthWrite:!on});m.material.needsUpdate=true
+ }draw()
+}
+$('spread').oninput=e=>spread(+e.target.value);
+$('close').onclick=()=>{spread(0);view('iso')};$('open').onclick=()=>{spread(100);view('iso')};
+$('scan').onchange=()=>{plane.visible=$('scan').checked;draw()};
+$('ghost').onchange=ghost;
+$('inspect').onclick=()=>{spread(0);$('ghost').checked=true;ghost();view('focus')};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
+$('reset').onclick=()=>{
+ document.querySelectorAll('#layers input').forEach(c=>c.checked=true);
+ Object.values(groups).forEach(g=>g.visible=true);$('scan').checked=plane.visible=false;
+ $('ghost').checked=false;ghost();spread(0);view('iso')
+};
+ctrl.addEventListener('change',draw);
+new ResizeObserver(resize).observe($('stage'));
+$('reset').click();
+if(location.hash==='#exploded')$('open').click();
+</script></html>

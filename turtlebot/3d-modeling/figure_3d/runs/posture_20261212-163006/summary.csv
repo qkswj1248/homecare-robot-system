@@ -1,0 +1,11 @@
+scene,trial,expect,posture,saw_lying_confirmed,confidence,ok,fps,infer_ms
+sit,1,sitting,unknown,0,0.857,0,15.5,45.1
+sit,2,sitting,sitting,0,0.667,1,14.8,59.7
+sit,3,sitting,sitting,0,0.686,1,15.3,72.0
+sit,4,sitting,sitting,0,0.71,1,14.1,55.5
+sit,5,sitting,standing,0,0.614,0,14.3,61.2
+sit,6,sitting,standing,0,0.693,0,15.1,86.9
+sit,7,sitting,standing,0,0.843,0,14.8,62.1
+sit,8,sitting,sitting,0,0.905,1,14.8,40.4
+sit,9,sitting,sitting,0,0.899,1,14.3,25.8
+sit,10,sitting,sitting,0,0.916,1,15.0,40.1

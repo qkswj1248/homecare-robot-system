@@ -1,0 +1,38 @@
+[   0.2s] 로봇 순찰 시작(독 운영이면 독 정차)을 기다리는 중... (demo.sh up 이 끝나야 함, 최대 4분)
+[   3.2s] 로봇 순찰 중 OK
+[   3.2s] [자막] 데모 1 · 평상시: 로봇이 거실↔침실을 순찰하며 위치·관찰 상태를 관제 화면에 보낸다
+[  43.3s] [자막] heartbeat: mode=patrol, room=bedroom, nav_state=moving, 사람 detected=False — 40초 동안 지나간 방 ['bedroom', 'living']
+[  43.3s] [자막] 데모 2-B · 순찰 중 발견: 침실 바닥에 인형이 쓰러져 있다
+[  45.7s] 마네킹 lying_side (1.85, -0.45) yaw=3.1416 z=0.0 → OK
+[  45.7s] [자막] 로봇이 누운 사람을 보고 멈춰 10초 관찰 → 움직임이 없으면 응급
+[  80.9s] [자막] 응급 시작 evt-20261215-0002: source=robot_camera, severity=emergency → 관제 화면 알림 (영상은 아직 없음)
+[  81.4s] [자막] 실시간 영상: person_found 때 시작(기대 person_found), rec_led=True, 송출 중 → 윈도우 브라우저에서 http://localhost:8889/evt-20261215-0002
+[  81.4s] [자막] 사람 확인: evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[  84.4s] [자막] 현장 사진 전송 끝: {'total': 1, 'reason': None}
+[  92.4s] [자막] 담당자가 관제 화면에서 응급 해제 → end_emergency
+[  93.6s] 2B end_emergency → completed None, mode=patrol event_id=None OK
+[  93.6s] [자막] 순찰 복귀 OK (rec_led 소등=True). 이벤트: emergency_started → person_found → capture_done → emergency_ended
+[  93.6s] [자막] 출동 음성 고지 없음(경로 B) OK (speech=[], pi.log=False)
+[  98.6s] [자막] 데모 2-A · mmWave 좌표: 거실 구석에 쓰러짐. 관제 화면 데모 버튼이 좌표를 보낸다
+[  99.8s] 마네킹 lying_side (-0.6, 0.6) yaw=0.0 z=0.0 → OK
+[  99.8s] [자막] 좌표 (-0.5, 0.5) 수신 → 순찰 멈춤 → 0.7m 접근점으로 이동해 사람 확인
+[ 100.8s] [자막] 응급 시작 evt-20261215-0003: source=simulation, severity=suspected → 관제 화면 알림 (영상은 아직 없음)
+[ 116.4s] [자막] 실시간 영상: arrived 때 시작(기대 arrived), rec_led=True, 송출 중 → 윈도우 브라우저에서 http://localhost:8889/evt-20261215-0003
+[ 116.4s] [자막] 사람 확인: evidence={'posture': 'unknown', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[ 144.5s] [자막] 현장 사진 전송 끝: {'total': 2, 'reason': 'some_angles_unsafe'}
+[ 152.5s] [자막] 담당자가 관제 화면에서 응급 해제 → end_emergency
+[ 153.8s] 2A end_emergency → completed None, mode=patrol event_id=None OK
+[ 153.8s] [자막] 순찰 복귀 OK (rec_led 소등=True). 이벤트: emergency_started → arrived → person_found → capture_done → assessment_updated → assessment_updated → emergency_ended
+[ 153.8s] [자막] 출동 음성 고지 1회 OK (speech=['dispatch_notice'], pi.log=True)
+[ 153.8s]    pi: 재생(log): dispatch_notice ("안심 로봇이 확인하러 갑니다")
+[ 153.8s]    pi: 녹화 LED(log): 켬
+[ 153.8s]    pi: 녹화 LED(log): 끔
+[ 158.8s] [자막] 활동 미감지 · 침실 바닥에 쓰러짐
+[ 220.2s] 마네킹 lying_side (1.3, 0.45) yaw=0.0 z=0.0 → OK
+[ 220.7s] [자막] 출동 = 사고 시작 evt-20261215-0004: source=activity_alarm, abnormal_type=unresponsive, severity=suspected, target=None
+[ 281.0s] [자막] person_found: evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'} detail={'stream_id': 'evt-20261215-0004'} room=bedroom
+[ 293.6s] check end_emergency → completed None, mode=patrol event_id=None OK
+[ 293.6s] [자막] 이벤트: emergency_started → arrived → person_found → assessment_updated → capture_done → emergency_ended
+[ 293.6s] [자막] 영상 송출 시작 이벤트: ['person_found'] (기대 ['person_found'])
+[ 293.6s] check OK
+[ 298.6s] === 결과 {'1': True, '2B': True, '2A': True, 'check': True}

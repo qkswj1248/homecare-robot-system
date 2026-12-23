@@ -1,0 +1,4 @@
+# ROS 2 소스는 WSL(리눅스)에서 실행되므로 줄끝 LF 고정
+ros2_ws/** text=auto eol=lf
+tools/** text=auto eol=lf
+mock_server/** text=auto eol=lf

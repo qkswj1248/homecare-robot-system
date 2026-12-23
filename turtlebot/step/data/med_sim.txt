@@ -1,0 +1,24 @@
+[   0.4s] 로봇 순찰 시작(독 운영이면 독 정차)을 기다리는 중... (demo.sh up 이 끝나야 함, 최대 4분)
+[  49.5s] 로봇 독 대기 운영 중 OK
+[  49.5s] [자막] 독 대기: 로봇은 평소 거실 벽 독 안에서 렌즈가 벽을 본 채 기다린다
+[  49.5s] [자막] 독 정차 OK (0초): mode=idle docked=True pose={'x': -0.363, 'y': -1.102, 'yaw': -1.487} room=living
+[  51.0s] 마네킹 lying_side (-0.6, 0.6) yaw=0.0 z=0.0 → OK
+[  53.0s] [자막] 좌표 수신 → 독에서 후진 이탈 OK → 출동
+[  53.0s] [자막] 응급 시작 evt-20261214-0044: source=simulation, severity=suspected → 관제 화면 알림 (영상은 아직 없음)
+[  77.7s] [자막] 실시간 영상: arrived 때 시작(기대 arrived), 송출 중 → 윈도우 브라우저에서 http://localhost:8889/evt-20261214-0044
+[  77.7s] [자막] 사람 확인: evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[  87.7s] [자막] 현장 사진 전송 끝: {'total': 1, 'reason': None}
+[  95.7s] [자막] 담당자가 관제 화면에서 응급 해제 → end_emergency
+[  97.3s] dock end_emergency → completed None, mode=idle event_id=None OK
+[  97.3s] [자막] 순찰 복귀 OK. 이벤트: emergency_started → arrived → person_found → assessment_updated → capture_done → emergency_ended
+[ 124.4s] [자막] 해제 뒤 독 복귀 OK (25초)
+[ 127.4s] [자막] 복약 배달 1 · 할머니 자리에 사람이 있음: 적재 완료 후 deliver_medication 명령 수신
+[ 131.0s] 마네킹 standing (-0.6, 0.6) yaw=-1.3 z=0.0 → OK
+[ 133.0s] [자막] 배달 출발(cmd-003) OK: mode=idle 유지, state=delivering, 독 후진 이탈
+[ 164.6s] [자막] 사람 확인·음성 안내 → state=delivered OK (37초) → 15초 대기 후 복귀
+[ 219.8s] [자막] 15초 대기 + 독 재정차 OK (전달 후 55초, 상태 유지=True)
+[ 223.9s] [자막] 복약 배달 2 · 자리에 사람이 없음: 제자리 360° 확인 후 person_not_seen 보고 및 복귀(응급 아님)
+[ 274.7s] [자막] 360° 탐색 후 미발견 → state=person_not_seen OK (51초)
+[ 325.8s] [자막] 미전달 후 독 재정차 OK (상태 유지=True, 응급 이벤트 없음=True)
+[ 325.8s] med OK
+[ 328.8s] === 결과 {'dock': True, 'med': True}

@@ -1,0 +1,5 @@
+scenario,pose,rep,frames,detect_rate,lying_rate,lying_confirmed,confirmed_at_s,median_conf,variants,dist_m,cam_h_m,model,note,time
+S6A,occluded,1,96,0.04,0.04,0,,0.574,cw:4,,,yolo26m-pose.pt,하체 가림,13:49:46
+S6A,occluded,2,96,0.84,0.84,1,1.9,0.617,cw:81,,,yolo26m-pose.pt,하체 가림,13:50:16
+S6B,moved,1,101,1.0,0.99,1,2.0,0.869,cw:97 orig:4,,,yolo26m-pose.pt,하체 가림,13:51:43
+S6B,moved,2,150,1.0,1.0,1,1.9,0.855,orig:150,,,yolo26m-pose.pt,하체 가림,13:52:15

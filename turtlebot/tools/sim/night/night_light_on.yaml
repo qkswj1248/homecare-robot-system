@@ -1,0 +1,8 @@
+# 시뮬 밤 시험 N1: 시간대 야간은 끄고(0~0) '영상이 어두움'만으로 조명을 켜는지 본다. 경로 B 는 끔
+tb3_robot:
+  ros__parameters:
+    path_b_enabled: false
+    ignore_after_end_sec: 60.0
+    night_light_enabled: true
+    night_start_hour: 0
+    night_end_hour: 0

@@ -1,0 +1,108 @@
+# Step 7 Gazebo 시험 1차 (SV·D30·RS·LOOP10, RS 는 판정 버그로 NG → 3차에서 재시험)
+[killgz] 깨끗함 ✔ (ROS/Gazebo 프로세스 0, 포트 11345 비어 있음)
+Summary: 4 packages finished [15.3s]
+started sim pid 8563
+started nav pid 8703
+nav active: 2
+started vision pid 8863
+MediaMTX 없음 → 영상 시험 생략
+started mock pid 8921
+started robot pid 8942
+[   5.3s] 로봇 순찰 시작 OK
+[   5.3s] === SV: 서버를 끈 채 경로 B 응급 발생 → 서버 재시작
+[   8.7s] Mock 서버 끔 (응답 없음 OK)
+[  10.1s] 마네킹 lying_side (1.85, -0.45) yaw=3.141592653589793 z=0.0 → OK
+[  84.2s] SV 로봇 응급 시작 evt-20261213-0001 (서버 꺼짐) → 10초 더 꺼 둠
+[  94.2s] SV 끊긴 동안 로봇 로그: 전송 실패 5줄, 예: [1797127593.923361771] [tb3_robot]: 이벤트 evt-20261213-0001-01 전송 실패(ConnectionError) → 8초 뒤 재시도 [큐 3]
+[  95.0s] Mock 서버 재시작 OK, 상태 파일로 이어받은 이벤트 0개 (끄기 전 0)
+[ 100.6s] SV 재시작 후 emergency_started 도착 OK, capture_done OK (0s)
+[ 100.6s] SV evt-20261213-0001 이벤트 3개 emergency_started → person_found → capture_done
+[ 100.6s] SV message_id 연속 OK, 중복 저장 없음 OK (서버가 받은 중복 재전송: 이벤트 0·사진 0)
+[ 100.6s] SV 사진 도착 1장, capture_done total=1
+[ 101.9s] SV end_emergency → completed None, mode=patrol event_id=None OK
+[ 108.1s] === D30: 경로 A 응급 중 30초 끊김 (와이파이 끊김 흉내)
+[ 110.9s] 마네킹 lying_side (1.6, -0.45) yaw=3.141592653589793 z=0.0 → OK
+[ 145.0s] D30 서버 판정 변화: [(0.0, 'ok'), (10.0, 'checking'), (30.1, 'lost'), (31.1, 'ok')]
+[ 151.1s] D30 끊긴 동안 서버가 받은 이벤트 ['emergency_started'], 복구 OK, capture_done OK
+[ 151.1s] D30 evt-20261213-0002 이벤트 4개 emergency_started → arrived → person_found → capture_done
+[ 151.1s] D30 message_id 연속 OK, 중복 저장 없음 OK (서버가 받은 중복 재전송: 이벤트 0·사진 0)
+[ 151.1s] D30 사진 도착 1장, capture_done total=1
+[ 152.6s] D30 end_emergency → completed None, mode=patrol event_id=None OK
+[ 159.0s] === RS: 응급 중 서버 503 → 로봇 프로세스 재시작 → 큐 재전송
+[ 160.5s] 마네킹 lying_side (1.6, -0.45) yaw=3.141592653589793 z=0.0 → OK
+[ 196.1s] RS 로봇 큐에 capture_done 까지 쌓임 OK, 서버 도착 ['emergency_started'], 로그 예: [1797127693.654529842] [tb3_robot]: 이벤트 evt-20261213-0003-02 전송 실패(HTTP 503) → 8초 뒤 재시도 [큐 2]
+[ 201.7s] RS 로봇 프로세스 종료
+[ 206.1s] RS 로봇 재시작: boot_id bed12510 → a50619c6 seq=1 mode=idle
+[ 206.1s] RS 재시작 로그: ['[1797127705.988651560] [tb3_robot]: 재전송 큐: 이전 실행에서 못 보낸 이벤트 3개·사진 1장 → 순서대로 재전송']
+[ 213.2s] RS evt-20261213-0003 이벤트 4개 emergency_started → arrived → person_found → capture_done
+[ 213.2s] RS message_id 연속 OK, 중복 저장 없음 OK (서버가 받은 중복 재전송: 이벤트 0·사진 0)
+[ 213.2s] RS 사진 도착 1장, capture_done total=1
+[ 214.4s] RS 재시작 뒤 서버의 열린 사고 evt-20261213-0003, end_emergency → ('failed', 'not_in_emergency') (로봇은 이미 순찰 — 열린 질문)
+[ 217.4s] === LOOP: 응급 흐름 전체 10회
+[ 218.7s] 마네킹 lying_side (1.6, -0.45) yaw=3.141592653589793 z=0.0 → OK
+[ 253.4s] LOOP1 end_emergency → completed None, mode=patrol event_id=None OK
+[ 255.3s] LOOP 1/10 OK: evt-20261213-0004 (1.6,-0.45) 37s 사진 1장 emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 259.6s] 마네킹 lying_side (-0.5, 0.5) yaw=0.0 z=0.0 → OK
+[ 329.5s] LOOP2 end_emergency → completed None, mode=patrol event_id=None OK
+[ 331.4s] LOOP 2/10 OK: evt-20261213-0005 (-0.5,0.5) 72s 사진 2장 emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 335.9s] 마네킹 lying_side (1.6, -0.45) yaw=3.141592653589793 z=0.0 → OK
+[ 372.4s] LOOP3 end_emergency → completed None, mode=patrol event_id=None OK
+[ 374.3s] LOOP 3/10 OK: evt-20261213-0006 (1.6,-0.45) 38s 사진 1장 emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 379.8s] 마네킹 lying_side (-0.5, 0.5) yaw=0.0 z=0.0 → OK
+[ 446.5s] LOOP4 end_emergency → completed None, mode=patrol event_id=None OK
+[ 448.6s] LOOP 4/10 OK: evt-20261213-0007 (-0.5,0.5) 69s 사진 1장 emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 453.4s] 마네킹 lying_side (1.6, -0.45) yaw=3.141592653589793 z=0.0 → OK
+[ 476.1s] LOOP5 end_emergency → completed None, mode=patrol event_id=None OK
+[ 478.0s] LOOP 5/10 OK: evt-20261213-0008 (1.6,-0.45) 25s 사진 1장 emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 482.3s] 마네킹 lying_side (-0.5, 0.5) yaw=0.0 z=0.0 → OK
+[ 567.4s] LOOP6 end_emergency → completed None, mode=patrol event_id=None OK
+[ 569.5s] LOOP 6/10 OK: evt-20261213-0009 (-0.5,0.5) 87s 사진 1장 emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 576.0s] 마네킹 lying_side (1.6, -0.45) yaw=3.141592653589793 z=0.0 → OK
+[ 598.4s] LOOP7 end_emergency → completed None, mode=patrol event_id=None OK
+[ 603.0s] LOOP 7/10 OK: evt-20261213-0010 (1.6,-0.45) 27s 사진 1장 emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 607.3s] 마네킹 lying_side (-0.5, 0.5) yaw=0.0 z=0.0 → OK
+[ 672.5s] LOOP8 end_emergency → completed None, mode=patrol event_id=None OK
+[ 675.4s] LOOP 8/10 OK: evt-20261213-0011 (-0.5,0.5) 68s 사진 2장 emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 679.7s] 마네킹 lying_side (1.6, -0.45) yaw=3.141592653589793 z=0.0 → OK
+[ 698.4s] LOOP9 end_emergency → completed None, mode=patrol event_id=None OK
+[ 700.7s] LOOP 9/10 OK: evt-20261213-0012 (1.6,-0.45) 21s 사진 1장 emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 705.0s] 마네킹 lying_side (-0.5, 0.5) yaw=0.0 z=0.0 → OK
+[ 729.2s] LOOP10 end_emergency → completed None, mode=patrol event_id=None OK
+[ 732.2s] LOOP 10/10 OK: evt-20261213-0013 (-0.5,0.5) 27s 사진 2장 emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 735.3s] LOOP 성공 10/10
+[ 738.3s] === 결과 {'SV': True, 'D30': True, 'RS': False, 'LOOP': True, 'LOOP_n': '10/10'}
+[killgz] 깨끗함 ✔ (ROS/Gazebo 프로세스 0, 포트 11345 비어 있음)
+
+# Step 7 Gazebo 시험 3차 (D30 + 서버 재시작 상태 유지, RS)
+[killgz] 깨끗함 ✔ (ROS/Gazebo 프로세스 0, 포트 11345 비어 있음)
+Summary: 4 packages finished [15.2s]
+started sim pid 14072
+started nav pid 14212
+nav active: 2
+started vision pid 14372
+MediaMTX 없음 → 영상 시험 생략
+started mock pid 14428
+started robot pid 14449
+[   3.3s] 로봇 순찰 시작 OK
+[   3.4s] === D30: 경로 A 응급 중 30초 끊김 (와이파이 끊김 흉내)
+[   4.9s] 마네킹 lying_side (1.6, -0.45) yaw=3.141592653589793 z=0.0 → OK
+[  38.8s] D30 서버 판정 변화: [(0.0, 'ok'), (10.0, 'checking'), (30.2, 'lost'), (31.2, 'ok')]
+[  42.8s] D30 끊긴 동안 서버가 받은 이벤트 ['emergency_started'], 복구 OK, capture_done OK
+[  42.8s] D30 evt-20261213-0001 이벤트 4개 emergency_started → arrived → person_found → capture_done
+[  42.8s] D30 message_id 연속 OK, 중복 저장 없음 OK (서버가 받은 중복 재전송: 이벤트 0·사진 0)
+[  42.8s] D30 사진 도착 1장, capture_done total=1
+[  44.6s] D30 end_emergency → completed None, mode=patrol event_id=None OK
+[  51.5s] D30 서버 재시작: 이벤트 5개·사진 1장 → 그대로 OK
+[  54.5s] === RS: 응급 중 서버 503 → 로봇 프로세스 재시작 → 큐 재전송
+[  56.8s] 마네킹 lying_side (1.6, -0.45) yaw=3.141592653589793 z=0.0 → OK
+[ 101.9s] RS 로봇 큐에 capture_done 까지 쌓임 OK, 서버 도착 ['emergency_started'], 로그 예: [1797128609.018853247] [tb3_robot]: 이벤트 evt-20261213-0002-02 전송 실패(HTTP 503) → 8초 뒤 재시도 [큐 2]
+[ 107.2s] RS 로봇 프로세스 종료
+[ 110.5s] RS 로봇 재시작: boot_id 36ae6303 → 30d469ae seq=1 mode=idle
+[ 111.3s] RS 재시작 뒤 순찰 복귀 OK
+[ 111.3s] RS 재시작 로그: ['[1797128619.839148190] [tb3_robot]: 재전송 큐: 이전 실행에서 못 보낸 이벤트 3개·사진 1장 → 순서대로 재전송']
+[ 124.3s] RS evt-20261213-0002 이벤트 4개 emergency_started → arrived → person_found → capture_done
+[ 124.3s] RS message_id 연속 OK, 중복 저장 없음 OK (서버가 받은 중복 재전송: 이벤트 0·사진 0)
+[ 124.3s] RS 사진 도착 1장, capture_done total=1
+[ 126.4s] RS 재시작 뒤 서버의 열린 사고 evt-20261213-0002, end_emergency → ('failed', 'not_in_emergency') (로봇은 이미 순찰 — 열린 질문)
+[ 129.4s] === 결과 {'D30': True, 'RS': True}
+[killgz] 깨끗함 ✔ (ROS/Gazebo 프로세스 0, 포트 11345 비어 있음)

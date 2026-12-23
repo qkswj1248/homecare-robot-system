@@ -1,0 +1,102 @@
+{
+ "P1": {
+  "event_id": "evt-20261213-0001",
+  "command_xy": [
+   -0.3,
+   -0.65
+  ],
+  "result": "person_found",
+  "found": true,
+  "sec": 27.6,
+  "evidence": {
+   "posture": "lying",
+   "surface": "floor",
+   "activity": "stationary",
+   "voice_response": "unknown"
+  },
+  "robot_pose": {
+   "x": -0.139,
+   "y": 0.068,
+   "yaw": -1.719
+  },
+  "capture_done": {
+   "total": 2,
+   "reason": "some_angles_unsafe"
+  }
+ },
+ "P2": {
+  "event_id": "evt-20261213-0002",
+  "command_xy": [
+   -0.55,
+   0.5
+  ],
+  "result": "person_found",
+  "found": true,
+  "sec": 13.1,
+  "evidence": {
+   "posture": "lying",
+   "surface": "floor",
+   "activity": "stationary",
+   "voice_response": "unknown"
+  },
+  "robot_pose": {
+   "x": -0.044,
+   "y": 0.013,
+   "yaw": 2.29
+  },
+  "capture_done": {
+   "total": 1,
+   "reason": "some_angles_unsafe"
+  }
+ },
+ "P3": {
+  "event_id": "evt-20261213-0003",
+  "command_xy": [
+   -0.45,
+   0.5
+  ],
+  "result": "person_found",
+  "found": true,
+  "sec": 13.9,
+  "evidence": {
+   "posture": "lying",
+   "surface": "floor",
+   "activity": "stationary",
+   "voice_response": "unknown"
+  },
+  "robot_pose": {
+   "x": 0.299,
+   "y": 0.128,
+   "yaw": 2.759
+  },
+  "capture_done": {
+   "total": 1,
+   "reason": "some_angles_unsafe"
+  }
+ },
+ "P4": {
+  "event_id": "evt-20261213-0004",
+  "command_xy": [
+   -0.15,
+   -0.8
+  ],
+  "result": "person_found",
+  "found": true,
+  "sec": 13.1,
+  "evidence": {
+   "posture": "lying",
+   "surface": "floor",
+   "activity": "stationary",
+   "voice_response": "unknown"
+  },
+  "robot_pose": {
+   "x": 0.425,
+   "y": -0.193,
+   "yaw": -2.374
+  },
+  "capture_done": {
+   "total": 2,
+   "reason": "face_not_visible"
+  }
+ }
+}

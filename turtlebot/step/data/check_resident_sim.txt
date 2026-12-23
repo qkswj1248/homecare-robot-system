@@ -1,0 +1,44 @@
+[   0.3s] 로봇 순찰 시작을 기다리는 중... (demo.sh up 이 끝나야 함, 최대 3분)
+[   5.3s] 로봇 순찰 중 OK
+[   5.3s] [자막] 활동 미감지 · 침실 바닥에 쓰러짐
+[   6.7s] 마네킹 lying_side (1.3, 0.45) yaw=0.0 z=0.0 → OK
+[   7.7s] [자막] 출동 = 사고 시작 evt-20261214-0018: source=activity_alarm, abnormal_type=unresponsive, severity=suspected, target=None
+[  51.5s] [자막] person_found: evidence={'posture': 'unknown', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'} detail=None room=bedroom
+[  63.3s] check end_emergency → completed None, mode=patrol event_id=None OK
+[  63.3s] [자막] 이벤트: emergency_started → arrived → person_found → assessment_updated → capture_done → emergency_ended
+[  63.3s] check OK
+[  67.6s] [자막] 활동 미감지 · 침대에서 자는 중
+[ 129.7s] 마네킹 lying_side (1.775, 0.7) yaw=1.5708 z=0.15 → OK
+[ 133.2s] [자막] 출동 = 사고 시작 evt-20261214-0019: source=activity_alarm, abnormal_type=unresponsive, severity=suspected, target=None
+[ 188.5s] [자막] person_found: evidence={'posture': 'lying', 'surface': 'furniture', 'activity': 'stationary', 'voice_response': 'unknown'} detail=None room=bedroom
+[ 209.5s] [자막] 사진 1장, 격상 없음
+[ 211.3s] check_bed end_emergency → completed None, mode=patrol event_id=None OK
+[ 211.3s] [자막] 이벤트: emergency_started → person_found → capture_done → emergency_ended
+[ 211.3s] check_bed OK
+[ 215.6s] [자막] 활동 미감지 · 집에 아무도 없음
+[ 277.4s] [자막] 출동 = 사고 시작 evt-20261214-0020: source=activity_alarm, abnormal_type=unresponsive, severity=suspected, target=None
+[ 338.2s] [자막] person_not_found: evidence=None detail={'checked_rooms': ['living', 'bedroom']} room=bedroom
+[ 340.2s] check_empty end_emergency → completed None, mode=patrol event_id=None OK
+[ 340.2s] [자막] 이벤트: emergency_started → person_not_found → capture_done → emergency_ended
+[ 340.2s] check_empty OK
+[ 343.2s] [자막] 데모 2-B · 순찰 중 발견: 침실 바닥에 인형이 쓰러져 있다
+[ 345.5s] 마네킹 lying_side (1.85, -0.45) yaw=3.1416 z=0.0 → OK
+[ 345.5s] [자막] 로봇이 누운 사람을 보고 멈춰 10초 관찰 → 움직임이 없으면 응급
+[ 384.7s] [자막] 응급 시작 evt-20261214-0021: source=robot_camera, severity=emergency → 관제 화면 알림
+[ 385.0s] [자막] 실시간 영상 송출 중 → 윈도우 브라우저에서 http://localhost:8889/evt-20261214-0021
+[ 385.0s] [자막] 사람 확인: evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[ 386.0s] [자막] 현장 사진 전송 끝: {'total': 1, 'reason': None}
+[ 394.0s] [자막] 담당자가 관제 화면에서 응급 해제 → end_emergency
+[ 395.3s] 2B end_emergency → completed None, mode=patrol event_id=None OK
+[ 395.3s] [자막] 순찰 복귀 OK. 이벤트: emergency_started → person_found → capture_done → emergency_ended
+[ 401.2s] [자막] 데모 2-A · mmWave 좌표: 거실 구석에 쓰러짐. 관제 화면 데모 버튼이 좌표를 보낸다
+[ 402.7s] 마네킹 lying_side (-0.6, 0.6) yaw=0.0 z=0.0 → OK
+[ 402.7s] [자막] 좌표 (-0.5, 0.5) 수신 → 순찰 멈춤 → 0.7m 접근점으로 이동해 사람 확인
+[ 404.2s] [자막] 응급 시작 evt-20261214-0022: source=simulation, severity=suspected → 관제 화면 알림
+[ 404.4s] [자막] 실시간 영상 송출 중 → 윈도우 브라우저에서 http://localhost:8889/evt-20261214-0022
+[ 419.0s] [자막] 사람 확인: evidence={'posture': 'unknown', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[ 450.1s] [자막] 현장 사진 전송 끝: {'total': 2, 'reason': 'some_angles_unsafe'}
+[ 458.1s] [자막] 담당자가 관제 화면에서 응급 해제 → end_emergency
+[ 459.9s] 2A end_emergency → completed None, mode=patrol event_id=None OK
+[ 460.0s] [자막] 순찰 복귀 OK. 이벤트: emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 465.1s] === 결과 {'check': True, 'check_bed': True, 'check_empty': True, '2B': True, '2A': True}

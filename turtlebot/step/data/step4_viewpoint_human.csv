@@ -1,0 +1,7 @@
+scenario,pose,rep,frames,detect_rate,lying_rate,lying_confirmed,confirmed_at_s,median_conf,variants,dist_m
+S1,side,1,223,1.0,1.0,1,1.9,0.786,orig:223,1.8
+S1,side,2,220,1.0,1.0,1,1.9,0.739,orig:220,1.8
+S2,head,1,149,1.0,0.7,1,1.9,0.808,ccw:34 orig:115,1.8
+S2,head,2,208,1.0,1.0,1,1.8,0.843,orig:208,1.8
+S3,feet,1,205,1.0,1.0,1,1.9,0.706,orig:205,1.8
+S3,feet,2,223,1.0,1.0,1,1.9,0.724,cw:1 orig:222,1.8

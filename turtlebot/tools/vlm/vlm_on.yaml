@@ -1,0 +1,4 @@
+# VLM 보조 판단 켜기 (robot.launch.py extra_params:=...,tools/vlm/vlm_on.yaml). 서버: bash tools/vlm/serve.sh start
+tb3_robot:
+  ros__parameters:
+    vlm_enabled: true

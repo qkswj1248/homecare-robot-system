@@ -1,0 +1,23 @@
+# Raspberry Pi 4 주변장치 설정 (ros2 launch tb3_pi pi_io.launch.py)
+# 녹화 LED 배선: GPIO18(핀 12) → 330Ω 저항 → 빨간 LED 긴 다리(+), 짧은 다리(-) → GND(핀 14). LED 1개라 MOSFET 불필요.
+tb3_speech:
+  ros__parameters:
+    speech_topic: /tb3/speech
+    player: aplay                  # aplay(실물 USB 스피커) / log(시뮬·노트북)
+    audio_device: ""               # 빈 값이면 기본 장치, 실물은 aplay -l 확인 후 예: "plughw:1,0"
+    sounds_dir: ""                 # 빈 값이면 tb3_pi share/tb3_pi/sounds 사용
+    clips:
+      med_reminder:
+        file: med_reminder.wav
+        text: "약 드실 시간입니다"
+      dispatch_notice:
+        file: dispatch_notice.wav
+        text: "안심 로봇이 확인하러 갑니다"
+
+tb3_led:
+  ros__parameters:
+    rec_led_topic: /tb3/rec_led
+    backend: gpiod                 # gpiod(Ubuntu 22.04 python3-libgpiod v1) / log(시뮬·노트북)
+    gpio_chip: gpiochip0
+    led_pin: 18                    # BCM 번호 (물리 핀 12)
+    led_active_high: true

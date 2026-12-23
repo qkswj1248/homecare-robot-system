@@ -1,0 +1,68 @@
+# ROS 2 colcon 산출물
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+__pycache__/
+*.pyc
+# slam_toolbox 직렬화 포즈그래프 (용량 큼, 재생성 가능)
+*.posegraph
+ros2_ws/src/tb3_home/maps/*.data
+# 윈도우 Python 가상환경 (웹캠 YOLO 테스트)
+.venv/
+*.pt
+figure_3d/runs/
+# 시험 세트 사진 (팀원 얼굴 포함 → 저장소에 올리지 않음, tools/testset)
+/testset/
+
+# ---- 비밀값: 인증서·개인키·토큰 (절대 올리지 않음) ----
+*.key
+*.crt
+*.pem
+*.p12
+.env
+.env.*
+!.env.example
+
+# ---- 큰 파일 (GitHub 100MB 제한, 팀 공유는 드라이브로) ----
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.zip
+*.7z
+*.tar.gz
+*.bag
+*.db3
+*.mcap
+!step/data/step4_record_sample.mp4
+
+# ---- 3D 프린팅 원본·렌더 검증 이미지 (서버 연동과 무관, 용량 큼) ----
+# Gazebo 가 쓰는 마네킹 메시는 ros2_ws/src/tb3_home/models 에 따로 있음
+figure_3d/*.stl
+figure_3d/*.3mf
+figure_3d/*.png
+
+# ---- 로컬 실행 산출물 ----
+# 중간 파일은 모두 logs/ 에 (사진에 사람 얼굴이 있을 수 있어 올리지 않음)
+/logs/
+*.sqlite
+*.sqlite3
+outbox.db
+*.log
+*.bak
+*.tmp
+.pytest_cache/
+*.egg-info/
+node_modules/
+
+# ---- 개인 작업 환경 (AI 도구·에디터·OS) ----
+CLAUDE.md
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ---- 중복 문서 (내용은 step/demo_scenario.md 로 합침) ----
+step/demo.md

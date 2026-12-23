@@ -1,0 +1,17 @@
+[   0.4s] === N1: night_light_on.yaml
+[   4.7s] N1 로봇 순찰 OK
+[   4.7s] N1 순찰 중 heartbeat person={'detected': None, 'confidence': None, 'room': None, 'posture': 'unknown', 'activity': 'unknown', 'observation_quality': 'unavailable', 'observed_at': '2026-12-13T15:56:15.620+09:00'} modules.pose_detection=ok
+[   7.5s] 마네킹 lying_side (1.45, -0.35) yaw=0.0 z=0.0 → OK
+[  52.7s] N1 결과 person_found detail=None evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[  52.7s] N1 조명 로그 ['켬 (응급 evt-20261213-0001)', '켬 (응급 evt-20261213-0001)']
+[  54.8s] N1 end_emergency → completed None, mode=patrol event_id=None OK
+[  56.8s] N1 종료 뒤 끔 로그 2줄 → OK
+[  62.9s] === N2: night_light_off.yaml
+[  67.3s] N2 로봇 순찰 OK
+[  67.3s] N2 순찰 중 heartbeat person={'detected': None, 'confidence': None, 'room': None, 'posture': 'unknown', 'activity': 'unknown', 'observation_quality': 'unavailable', 'observed_at': '2026-12-13T15:57:18.206+09:00'} modules.pose_detection=ok
+[  68.7s] 마네킹 lying_side (1.45, -0.35) yaw=0.0 z=0.0 → OK
+[ 208.4s] N2 결과 person_not_found detail={'reason': 'too_dark'} evidence=None
+[ 208.4s] N2 조명 로그 ['켬 (응급 evt-20261213-0002)']
+[ 210.2s] N2 end_emergency → completed None, mode=patrol event_id=None OK
+[ 212.2s] N2 종료 뒤 끔 로그 1줄 → OK
+[ 218.4s] === 결과 {'N1': True, 'N2': True}

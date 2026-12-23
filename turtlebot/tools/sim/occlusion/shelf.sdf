@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!-- 가림 비교 실험용 책장 (축척 환산 약 1.6m 높이). 0.16m 라 라이다(0.132m)에 보여 NAV2 가 피한다 -->
+<sdf version="1.6">
+  <model name="shelf">
+    <static>true</static>
+    <link name="link">
+      <collision name="c"><geometry><box><size>0.475 0.06 0.16</size></box></geometry></collision>
+      <visual name="v"><geometry><box><size>0.475 0.06 0.16</size></box></geometry>
+        <material><ambient>0.55 0.35 0.2 1</ambient><diffuse>0.55 0.35 0.2 1</diffuse></material></visual>
+    </link>
+  </model>
+</sdf>

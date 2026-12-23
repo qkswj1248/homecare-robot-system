@@ -1,0 +1,41 @@
+[   0.4s] 로봇 순찰 시작(독 운영이면 독 정차)을 기다리는 중... (demo.sh up 이 끝나야 함, 최대 4분)
+[  41.5s] 로봇 독 대기 운영 중 OK
+[  41.5s] [자막] 독 대기: 로봇은 평소 거실 벽 독 안에서 렌즈가 벽을 본 채 기다린다
+[  41.5s] [자막] 독 정차 OK (0초): mode=idle docked=True pose={'x': -0.387, 'y': -1.135, 'yaw': -1.577} room=living
+[  42.7s] 마네킹 lying_side (-0.6, 0.6) yaw=0.0 z=0.0 → OK
+[  44.8s] [자막] 좌표 수신 → 독에서 후진 이탈 OK → 출동
+[  44.8s] [자막] 응급 시작 evt-20261214-0037: source=simulation, severity=suspected → 관제 화면 알림 (영상은 아직 없음)
+[  63.9s] [자막] 실시간 영상: arrived 때 시작(기대 arrived), 송출 중 → 윈도우 브라우저에서 http://localhost:8889/evt-20261214-0037
+[  63.9s] [자막] 사람 확인: evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[  74.9s] [자막] 현장 사진 전송 끝: {'total': 1, 'reason': None}
+[  82.9s] [자막] 담당자가 관제 화면에서 응급 해제 → end_emergency
+[  84.7s] dock end_emergency → completed None, mode=idle event_id=None OK
+[  84.7s] [자막] 순찰 복귀 OK. 이벤트: emergency_started → arrived → person_found → assessment_updated → capture_done → emergency_ended
+[ 114.7s] [자막] 해제 뒤 독 복귀 OK (28초)
+[ 117.7s] [자막] 독 대기: 로봇은 평소 거실 벽 독 안에서 렌즈가 벽을 본 채 기다린다
+[ 117.7s] [자막] 독 정차 OK (0초): mode=idle docked=True pose={'x': -0.383, 'y': -1.038, 'yaw': -1.601} room=living
+[ 117.7s] 같은 자리 무시 시간이 남아 32초 대기
+[ 152.0s] 마네킹 lying_side (-0.6, 0.6) yaw=0.0 z=0.0 → OK
+[ 153.5s] [자막] 좌표 수신 → 독에서 후진 이탈 OK → 출동
+[ 153.5s] [자막] 응급 시작 evt-20261214-0038: source=simulation, severity=suspected → 관제 화면 알림 (영상은 아직 없음)
+[ 172.1s] [자막] 실시간 영상: arrived 때 시작(기대 arrived), 송출 중 → 윈도우 브라우저에서 http://localhost:8889/evt-20261214-0038
+[ 172.1s] [자막] 사람 확인: evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[ 184.1s] [자막] 현장 사진 전송 끝: {'total': 1, 'reason': None}
+[ 192.1s] [자막] 담당자가 관제 화면에서 응급 해제 → end_emergency
+[ 194.4s] dock end_emergency → completed None, mode=idle event_id=None OK
+[ 194.4s] [자막] 순찰 복귀 OK. 이벤트: emergency_started → arrived → person_found → assessment_updated → capture_done → emergency_ended
+[ 223.5s] [자막] 해제 뒤 독 복귀 OK (28초)
+[ 226.5s] === 결과 {'dock': True}
+[독] 독 앞 (-0.40, -0.45) 으로 이동
+[독] yaw 맞춤 끝 (오차 +0.032rad) → 저속 진입
+[독] 정차 (docked, 재시도 0회, 정면 0.164m)
+[독] 출동 → 후진 이탈 (docked)
+[독] 이탈 끝
+[독] 독 앞 (-0.40, -0.45) 으로 이동
+[독] yaw 맞춤 끝 (오차 -0.034rad) → 저속 진입
+[독] 정차 (docked, 재시도 0회, 정면 0.162m)
+[독] 출동 → 후진 이탈 (docked)
+[독] 이탈 끝
+[독] 독 앞 (-0.40, -0.45) 으로 이동
+[독] yaw 맞춤 끝 (오차 -0.044rad) → 저속 진입
+[독] 정차 (docked, 재시도 0회, 정면 0.167m)

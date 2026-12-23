@@ -1,0 +1,19 @@
+[VLM] 보조 판단 켜짐: http://127.0.0.1:8090 timeout=3.0s 카메라=/camera/image_raw
+[경로 B] lying_candidate: lying conf=0.44 surface=floor 위치=(-0.71, -0.05) → 정지·관찰
+[정책] keep_observing (settling) posture=unknown lying=False act=unknown surface=floor zone=None still=0.0s not_lying=0.0s repos=0 moved=False floor_lying=0.0s/0.0s upright=0.0s others=False
+[정책] keep_observing (waiting_posture) posture=unknown lying=False act=unknown surface=floor zone=None still=0.0s not_lying=0.2s repos=0 moved=False floor_lying=0.0s/0.0s upright=0.0s others=False
+[정책] reposition (posture_unclear_change_viewpoint) posture=unknown lying=False act=unknown surface=floor zone=None still=0.0s not_lying=4.0s repos=0 moved=False floor_lying=0.0s/0.0s upright=0.0s others=False
+[VLM] reposition(posture_unclear_change_viewpoint) 전에 답 기다림
+[VLM] posture_unclear_change_viewpoint → person=yes posture=standing surface=floor occluded_by=none look_from=none (지연 1.9s, 시점 0)
+[경로 B] 다시 보기 후보 5곳 (시도 최대 4)
+[경로 B] 다시 보기: (-0.67, -0.60) 에서 사람 (-0.71, -0.05) 쪽 바라봄
+[경로 B] 다시 보기: (-0.48, 0.44) 에서 사람 (-0.71, -0.05) 쪽 바라봄
+[경로 B] 다시 보기: (-0.37, 0.67) 에서 사람 (-0.71, -0.05) 쪽 바라봄
+[경로 B] 다시 보기: (-0.40, -0.51) 에서 사람 (-0.71, -0.05) 쪽 바라봄
+[경로 B] 다시 보기 지점 도착 (1회째) → 관찰
+[정책] keep_observing (settling) posture=unknown lying=False act=unknown surface=floor zone=None still=0.0s not_lying=0.0s repos=1 moved=False floor_lying=0.0s/0.0s upright=0.0s others=False vlm=yes/standing/floor/none
+[정책] keep_observing (lying_watch_stillness) posture=lying lying=True act=stationary surface=floor zone=None still=0.2s not_lying=0.0s repos=1 moved=False floor_lying=0.2s/0.0s upright=0.0s others=False vlm=yes/standing/floor/none
+[정책] keep_observing (lying_seen_watch_recovery) posture=unknown lying=False act=unknown surface=floor zone=None still=1.0s not_lying=0.2s repos=1 moved=True floor_lying=2.8s/2.8s upright=0.0s others=False vlm=yes/standing/floor/none
+[정책] keep_observing (lying_watch_stillness) posture=lying lying=True act=stationary surface=floor zone=None still=1.2s not_lying=0.0s repos=1 moved=True floor_lying=3.0s/3.0s upright=0.0s others=False vlm=yes/standing/floor/none
+[정책] report_emergency (lying_on_floor_still) posture=lying lying=True act=stationary surface=floor zone=None still=10.0s not_lying=0.0s repos=1 moved=True floor_lying=12.0s/12.0s upright=0.0s others=False vlm=yes/standing/floor/none
+*** 응급 시작 evt-20261219-0001 source=robot_camera severity=emergency target=(-0.65, 0.03) (lying_on_floor_still still=10.0s) — 이벤트 대기열까지 17ms

@@ -1,0 +1,133 @@
+conf,variant,conf_orig,conf_cw,conf_ccw,candidate,detected,kps,aspect,torso_deg,lying_torso,lying_aspect,lying,face_ok,face,ms
+0.207,ccw,0.0,0.0,0.207,False,False,1,1.595,,,True,True,False,N:0.01 LE:0.00 RE:0.01 LEar:0.00 REar:0.00,69.8
+0.164,ccw,0.0,0.0,0.164,False,False,1,1.535,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,68.1
+0.152,ccw,0.0,0.0,0.152,False,False,1,1.553,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,62.7
+0.219,ccw,0.0,0.0,0.219,False,False,1,1.553,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,74.5
+0.316,ccw,0.0,0.0,0.316,True,False,2,1.517,,,True,True,False,N:0.01 LE:0.00 RE:0.01 LEar:0.00 REar:0.00,67.3
+0.175,ccw,0.0,0.0,0.175,False,False,1,1.519,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,60.6
+0.103,ccw,0.0,0.0,0.103,False,False,1,1.552,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,76.6
+0.178,ccw,0.0,0.0,0.178,False,False,0,1.468,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,55.7
+0.134,ccw,0.0,0.0,0.134,False,False,1,1.541,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,59.0
+0.148,ccw,0.0,0.0,0.148,False,False,1,1.585,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,77.1
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,110.0
+0.106,ccw,0.0,0.0,0.106,False,False,1,1.579,,,True,True,False,N:0.01 LE:0.01 RE:0.02 LEar:0.02 REar:0.01,59.3
+0.13,ccw,0.0,0.0,0.13,False,False,0,1.59,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,67.1
+0.172,ccw,0.0,0.0,0.172,False,False,0,1.533,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,147.3
+0.119,ccw,0.0,0.0,0.119,False,False,0,1.608,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,87.4
+0.105,ccw,0.0,0.0,0.105,False,False,0,1.65,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,61.2
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,83.9
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,72.5
+0.18,ccw,0.0,0.0,0.18,False,False,0,1.542,,,True,True,False,N:0.01 LE:0.00 RE:0.01 LEar:0.00 REar:0.00,99.3
+0.147,ccw,0.0,0.0,0.147,False,False,1,1.614,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,87.7
+0.159,ccw,0.0,0.0,0.159,False,False,0,1.579,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,51.0
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,94.8
+0.16,ccw,0.0,0.0,0.16,False,False,1,1.612,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,82.1
+0.125,ccw,0.0,0.0,0.125,False,False,1,1.635,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,75.0
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,54.4
+0.109,ccw,0.0,0.0,0.109,False,False,1,1.667,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,57.9
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,51.3
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,65.5
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,76.3
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,94.2
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,91.9
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,53.4
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,60.5
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,64.6
+0.114,ccw,0.0,0.0,0.114,False,False,2,1.613,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,74.7
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,102.2
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,85.6
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,75.7
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,72.2
+0.149,ccw,0.0,0.0,0.149,False,False,0,1.616,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,74.7
+0.146,ccw,0.0,0.0,0.146,False,False,0,1.661,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,70.1
+0.146,ccw,0.0,0.0,0.146,False,False,0,1.604,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,85.8
+0.124,ccw,0.0,0.0,0.124,False,False,0,1.595,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,58.6
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,64.1
+0.12,ccw,0.0,0.0,0.12,False,False,0,1.639,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,63.7
+0.133,ccw,0.0,0.0,0.133,False,False,0,1.6,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,66.8
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,65.9
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,55.0
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,71.4
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,51.5
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,74.2
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,77.4
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,60.3
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,58.1
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,88.9
+0.102,ccw,0.0,0.0,0.102,False,False,0,1.606,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,82.2
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,95.6
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,61.8
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,64.8
+0.135,ccw,0.0,0.0,0.135,False,False,0,1.629,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,67.6
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,80.8
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,119.8
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,81.1
+0.119,ccw,0.0,0.0,0.119,False,False,0,1.711,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,64.6
+0.172,ccw,0.0,0.0,0.172,False,False,0,1.722,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,57.0
+0.129,ccw,0.0,0.0,0.129,False,False,0,1.713,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,69.6
+0.107,ccw,0.0,0.0,0.107,False,False,0,1.723,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,56.6
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,53.8
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,54.6
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,67.1
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,66.9
+0.164,ccw,0.0,0.0,0.164,False,False,0,1.691,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,69.0
+0.129,ccw,0.0,0.0,0.129,False,False,1,1.713,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,53.1
+0.134,ccw,0.0,0.0,0.134,False,False,0,1.582,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,61.5
+0.145,ccw,0.0,0.0,0.145,False,False,0,1.594,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,72.3
+0.111,ccw,0.0,0.0,0.111,False,False,0,1.693,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.01,76.6
+0.12,ccw,0.0,0.0,0.12,False,False,0,1.56,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,109.1
+0.13,ccw,0.0,0.0,0.13,False,False,0,1.553,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.01,59.3
+0.102,ccw,0.0,0.0,0.102,False,False,0,1.569,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,61.3
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,61.9
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,74.3
+0.127,ccw,0.0,0.0,0.127,False,False,1,1.579,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,57.5
+0.11,ccw,0.0,0.0,0.11,False,False,1,1.549,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.03 REar:0.01,70.5
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,55.9
+0.159,ccw,0.0,0.0,0.159,False,False,0,1.58,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,74.5
+0.103,ccw,0.0,0.0,0.103,False,False,0,1.579,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,91.0
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,69.7
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,58.6
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,56.5
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,83.9
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,119.6
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,57.4
+0.126,ccw,0.0,0.0,0.126,False,False,0,1.603,,,True,True,False,N:0.01 LE:0.00 RE:0.01 LEar:0.01 REar:0.00,69.9
+0.102,ccw,0.0,0.0,0.102,False,False,0,1.567,,,True,True,False,N:0.01 LE:0.00 RE:0.01 LEar:0.01 REar:0.00,65.9
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,55.7
+0.119,ccw,0.0,0.0,0.119,False,False,0,1.53,,,True,True,False,N:0.01 LE:0.00 RE:0.01 LEar:0.01 REar:0.00,61.1
+0.126,ccw,0.0,0.0,0.126,False,False,0,1.54,,,True,True,False,N:0.01 LE:0.00 RE:0.01 LEar:0.01 REar:0.00,149.5
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,86.9
+0.12,ccw,0.0,0.0,0.12,False,False,0,1.626,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,107.8
+0.133,ccw,0.0,0.0,0.133,False,False,0,1.724,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,69.5
+0.173,ccw,0.0,0.0,0.173,False,False,0,1.62,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,109.5
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,129.8
+0.183,ccw,0.0,0.0,0.183,False,False,0,1.66,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,79.3
+0.168,ccw,0.0,0.0,0.168,False,False,0,1.694,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,56.5
+0.129,ccw,0.0,0.0,0.129,False,False,0,1.614,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,65.8
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,55.9
+0.165,ccw,0.0,0.0,0.165,False,False,1,1.562,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,62.7
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,75.0
+0.182,ccw,0.0,0.0,0.182,False,False,0,1.564,,,True,True,False,N:0.01 LE:0.00 RE:0.01 LEar:0.02 REar:0.00,60.7
+0.106,ccw,0.0,0.0,0.106,False,False,0,1.553,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,68.5
+0.127,ccw,0.0,0.0,0.127,False,False,0,1.581,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,64.1
+0.124,ccw,0.0,0.0,0.124,False,False,0,1.604,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,74.6
+0.133,ccw,0.0,0.0,0.133,False,False,0,1.62,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,54.9
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,71.4
+0.155,ccw,0.0,0.0,0.155,False,False,0,1.566,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,57.0
+0.13,ccw,0.0,0.0,0.13,False,False,1,1.585,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.01,79.5
+0.163,ccw,0.0,0.0,0.163,False,False,0,1.534,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,63.1
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,61.7
+0.103,ccw,0.0,0.0,0.103,False,False,0,1.656,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,89.4
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,76.1
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,62.0
+0.109,ccw,0.0,0.0,0.109,False,False,0,1.655,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,88.4
+0.106,ccw,0.0,0.0,0.106,False,False,0,1.613,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,61.6
+0.109,ccw,0.0,0.0,0.109,False,False,0,1.652,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,51.7
+0.128,ccw,0.0,0.0,0.128,False,False,0,1.591,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,63.8
+0.128,ccw,0.0,0.0,0.128,False,False,0,1.658,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,61.5
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,92.3
+0.201,ccw,0.0,0.0,0.201,False,False,0,1.571,,,True,True,False,N:0.00 LE:0.00 RE:0.01 LEar:0.01 REar:0.00,57.6
+0.147,ccw,0.0,0.0,0.147,False,False,0,1.573,,,True,True,False,N:0.00 LE:0.00 RE:0.01 LEar:0.01 REar:0.00,89.6
+0.113,ccw,0.0,0.0,0.113,False,False,0,1.596,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.02 REar:0.00,70.6
+0.125,ccw,0.0,0.0,0.125,False,False,0,1.548,,,True,True,False,N:0.01 LE:0.01 RE:0.01 LEar:0.01 REar:0.00,86.1
+0.0,,0.0,0.0,0.0,False,False,0,,,,,,False,,52.2

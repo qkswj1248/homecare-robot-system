@@ -1,0 +1,24 @@
+[   3.3s] 로봇 순찰 중 OK
+[   3.3s] [자막] 데모 1 · 평상시: 로봇이 거실↔침실을 순찰하며 위치·관찰 상태를 관제 화면에 보낸다
+[  43.5s] [자막] heartbeat: mode=patrol, room=bedroom, nav_state=arrived, 사람 detected=False — 40초 동안 지나간 방 ['bedroom', 'living']
+[  43.5s] [자막] 데모 2-B · 순찰 중 발견: 침실 바닥에 인형이 쓰러져 있다
+[  44.9s] 마네킹 lying_side (1.85, -0.45) yaw=3.1416 z=0.0 → OK
+[  44.9s] [자막] 로봇이 누운 사람을 보고 멈춰 10초 관찰 → 움직임이 없으면 응급
+[  85.6s] [자막] 응급 시작 evt-20261213-0001: source=robot_camera, severity=emergency → 관제 화면 알림
+[  85.6s] [자막] 실시간 영상 송출 중 (관제에서 WebRTC 로 열기 http://<노트북>:8889/evt-20261213-0001)
+[  85.6s] [자막] 사람 확인: evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[  92.6s] [자막] 현장 사진 전송 끝: {'total': 1, 'reason': 'face_not_visible'}
+[ 100.6s] [자막] 담당자가 관제 화면에서 응급 해제 → end_emergency
+[ 102.4s] 2B end_emergency → completed None, mode=patrol event_id=None OK
+[ 102.4s] [자막] 순찰 복귀 OK. 이벤트: emergency_started → person_found → capture_done → emergency_ended
+[ 107.2s] [자막] 데모 2-A · mmWave 좌표: 거실 구석에 쓰러짐. 관제 화면 데모 버튼이 좌표를 보낸다
+[ 108.5s] 마네킹 lying_side (-0.6, 0.6) yaw=0.0 z=0.0 → OK
+[ 108.5s] [자막] 좌표 (-0.5, 0.5) 수신 → 순찰 멈춤 → 0.7m 접근점으로 이동해 사람 확인
+[ 109.5s] [자막] 응급 시작 evt-20261213-0002: source=simulation, severity=suspected → 관제 화면 알림
+[ 110.0s] [자막] 실시간 영상 송출 중 (관제에서 WebRTC 로 열기 http://<노트북>:8889/evt-20261213-0002)
+[ 121.6s] [자막] 사람 확인: evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'}
+[ 147.6s] [자막] 현장 사진 전송 끝: {'total': 2, 'reason': 'some_angles_unsafe'}
+[ 155.6s] [자막] 담당자가 관제 화면에서 응급 해제 → end_emergency
+[ 157.4s] 2A end_emergency → completed None, mode=patrol event_id=None OK
+[ 157.4s] [자막] 순찰 복귀 OK. 이벤트: emergency_started → arrived → person_found → capture_done → emergency_ended
+[ 161.6s] === 결과 {'1': True, '2B': True, '2A': True}

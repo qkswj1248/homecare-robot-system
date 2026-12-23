@@ -1,0 +1,92 @@
+순찰 시작/재개: living 부터
+hb seq=30 전송 ok 29 실패 0 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 1 실패 0 0바퀴
+순찰 1바퀴 완료 (도착 2, 실패 0)
+hb seq=60 전송 ok 59 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 2 실패 0 1바퀴
+hb seq=90 전송 ok 89 실패 0 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 3 실패 0 1바퀴
+순찰 2바퀴 완료 (도착 4, 실패 0)
+hb seq=120 전송 ok 119 실패 0 버림 0 | mode=patrol arrived room=bedroom | 순찰 도착 4 실패 0 2바퀴
+hb seq=150 전송 ok 149 실패 0 버림 0 | mode=patrol arrived room=living | 순찰 도착 5 실패 0 2바퀴
+hb seq=180 전송 ok 179 실패 0 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 5 실패 0 2바퀴
+순찰 3바퀴 완료 (도착 6, 실패 0)
+hb seq=210 전송 ok 209 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 6 실패 0 3바퀴
+hb seq=240 전송 ok 239 실패 0 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 7 실패 0 3바퀴
+순찰 4바퀴 완료 (도착 8, 실패 0)
+hb seq=270 전송 ok 269 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 8 실패 0 4바퀴
+hb seq=300 전송 ok 299 실패 0 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 9 실패 0 4바퀴
+순찰 5바퀴 완료 (도착 10, 실패 0)
+hb seq=330 전송 ok 329 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 10 실패 0 5바퀴
+hb seq=360 전송 ok 359 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 11 실패 0 5바퀴
+순찰 6바퀴 완료 (도착 12, 실패 0)
+hb seq=390 전송 ok 389 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 12 실패 0 6바퀴
+hb seq=420 전송 ok 419 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 12 실패 0 6바퀴
+hb seq=450 전송 ok 449 실패 0 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 13 실패 0 6바퀴
+순찰 7바퀴 완료 (도착 14, 실패 0)
+hb seq=480 전송 ok 479 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 14 실패 0 7바퀴
+hb seq=510 전송 ok 509 실패 0 버림 0 | mode=patrol arrived room=bedroom | 순찰 도착 16 실패 0 7바퀴
+순찰 8바퀴 완료 (도착 16, 실패 0)
+hb seq=540 전송 ok 539 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 16 실패 0 8바퀴
+hb seq=570 전송 ok 569 실패 0 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 17 실패 0 8바퀴
+순찰 9바퀴 완료 (도착 18, 실패 0)
+hb seq=600 전송 ok 599 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 18 실패 0 9바퀴
+hb seq=630 전송 ok 629 실패 0 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 19 실패 0 9바퀴
+순찰 10바퀴 완료 (도착 20, 실패 0)
+hb seq=660 전송 ok 659 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 20 실패 0 10바퀴
+hb seq=690 전송 ok 689 실패 0 버림 0 | mode=patrol arrived room=living | 순찰 도착 21 실패 0 10바퀴
+hb seq=720 전송 ok 719 실패 0 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 21 실패 0 10바퀴
+순찰 11바퀴 완료 (도착 22, 실패 0)
+hb seq=750 전송 ok 749 실패 0 버림 0 | mode=patrol moving room=living | 순찰 도착 22 실패 0 11바퀴
+hb seq=780 전송 ok 779 실패 0 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 23 실패 0 11바퀴
+hb seq=810 전송 ok 809 실패 0 버림 0 | mode=patrol arrived room=bedroom | 순찰 도착 24 실패 0 11바퀴
+순찰 12바퀴 완료 (도착 24, 실패 0)
+hb seq=840 전송 ok 839 실패 0 버림 0 | mode=patrol arrived room=living | 순찰 도착 25 실패 0 12바퀴
+hb seq=870 전송 ok 869 실패 0 버림 0 | mode=patrol arrived room=bedroom | 순찰 도착 26 실패 0 12바퀴
+순찰 13바퀴 완료 (도착 26, 실패 0)
+WARN heartbeat 전송 실패: ConnectionError (seq 889) — 재전송 없이 다음 주기에 새 값
+hb seq=900 전송 ok 888 실패 11 버림 0 | mode=patrol moving room=living | 순찰 도착 26 실패 0 13바퀴
+hb seq=930 전송 ok 888 실패 41 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 27 실패 0 13바퀴
+순찰 14바퀴 완료 (도착 28, 실패 0)
+hb seq=960 전송 ok 888 실패 71 버림 0 | mode=patrol moving room=living | 순찰 도착 28 실패 0 14바퀴
+서버 연결 복구 (seq 979)
+hb seq=990 전송 ok 899 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 29 실패 0 14바퀴
+순찰 15바퀴 완료 (도착 30, 실패 0)
+hb seq=1020 전송 ok 929 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 30 실패 0 15바퀴
+hb seq=1050 전송 ok 959 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 31 실패 0 15바퀴
+순찰 16바퀴 완료 (도착 32, 실패 0)
+hb seq=1080 전송 ok 989 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 32 실패 0 16바퀴
+hb seq=1110 전송 ok 1019 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 33 실패 0 16바퀴
+순찰 17바퀴 완료 (도착 34, 실패 0)
+hb seq=1140 전송 ok 1049 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 34 실패 0 17바퀴
+hb seq=1170 전송 ok 1079 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 35 실패 0 17바퀴
+순찰 18바퀴 완료 (도착 36, 실패 0)
+hb seq=1200 전송 ok 1109 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 36 실패 0 18바퀴
+hb seq=1230 전송 ok 1139 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 37 실패 0 18바퀴
+순찰 19바퀴 완료 (도착 38, 실패 0)
+hb seq=1260 전송 ok 1169 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 38 실패 0 19바퀴
+hb seq=1290 전송 ok 1199 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 38 실패 0 19바퀴
+hb seq=1320 전송 ok 1229 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 39 실패 0 19바퀴
+순찰 20바퀴 완료 (도착 40, 실패 0)
+hb seq=1350 전송 ok 1259 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 40 실패 0 20바퀴
+hb seq=1380 전송 ok 1289 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 41 실패 0 20바퀴
+순찰 21바퀴 완료 (도착 42, 실패 0)
+hb seq=1410 전송 ok 1319 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 42 실패 0 21바퀴
+hb seq=1440 전송 ok 1349 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 43 실패 0 21바퀴
+순찰 22바퀴 완료 (도착 44, 실패 0)
+hb seq=1470 전송 ok 1379 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 44 실패 0 22바퀴
+hb seq=1500 전송 ok 1409 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 45 실패 0 22바퀴
+순찰 23바퀴 완료 (도착 46, 실패 0)
+hb seq=1530 전송 ok 1439 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 46 실패 0 23바퀴
+hb seq=1560 전송 ok 1469 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 47 실패 0 23바퀴
+순찰 24바퀴 완료 (도착 48, 실패 0)
+hb seq=1590 전송 ok 1499 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 48 실패 0 24바퀴
+hb seq=1620 전송 ok 1529 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 49 실패 0 24바퀴
+순찰 25바퀴 완료 (도착 50, 실패 0)
+hb seq=1650 전송 ok 1559 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 50 실패 0 25바퀴
+hb seq=1680 전송 ok 1589 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 51 실패 0 25바퀴
+순찰 26바퀴 완료 (도착 52, 실패 0)
+hb seq=1710 전송 ok 1619 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 52 실패 0 26바퀴
+hb seq=1740 전송 ok 1649 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 53 실패 0 26바퀴
+순찰 27바퀴 완료 (도착 54, 실패 0)
+hb seq=1770 전송 ok 1679 실패 90 버림 0 | mode=patrol moving room=living | 순찰 도착 54 실패 0 27바퀴
+hb seq=1800 전송 ok 1709 실패 90 버림 0 | mode=patrol moving room=bedroom | 순찰 도착 55 실패 0 27바퀴
+hb seq=1830 전송 ok 1739 실패 90 버림 0 | mode=patrol arrived room=bedroom | 순찰 도착 56 실패 0 27바퀴
+순찰 28바퀴 완료 (도착 56, 실패 0)

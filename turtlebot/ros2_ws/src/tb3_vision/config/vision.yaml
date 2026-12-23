@@ -1,0 +1,40 @@
+# 비전 노드 설정 (ros2 launch tb3_vision vision.launch.py). 모델 교체·임계값 조정은 여기서만
+tb3_vision:
+  ros__parameters:
+    # 입력: Gazebo 카메라(raw). 실물 Pi: /camera/image_raw/compressed + compressed: true
+    image_topic: /camera/image_raw
+    compressed: false
+    max_fps: 10.0                 # 처리 상한. 실물은 Pi 가 약 5fps 로 보냄
+
+    model: ~/tb3_models/yolo26m-pose.pt   # 기본 m (12/12 결정). 정확도 우선: yolo26x-pose.pt
+    imgsz: 640
+    device: '0'                   # GPU 0, CPU 는 'cpu'
+    rotate: fallback              # off / fallback(원본에서 확정 누운 사람이 없으면 ±90° 추가) / always
+
+    min_conf: 0.10                # 이보다 낮은 박스는 버림 (표시용 하한)
+    cand_conf: 0.30               # 후보: 주행 중 '다가가서 다시 볼' 근거
+    person_conf: 0.55             # 확정 (CLAUDE.md 0.55~0.60)
+    kp_ok: 0.5                    # 키포인트 보임 기준
+    torso_lying_deg: 35.0         # 몸통 축이 수평에서 이 각도 이내면 누움
+    aspect_lying: 1.25            # 몸통이 안 보일 때 보조 판정 bbox W/H
+    standing_max_aspect: 0.8      # standing 은 bbox W/H 이하일 때만 (발이 카메라 쪽 누움 오판 방지, 실측 0.49 vs 0.94)
+    standing_min_thigh_deg: 60.0  # standing 은 허벅지가 보이고 이 각도 이상(세로)일 때만. 다리 안 보이면 unknown
+    bend_min_thigh_deg: 60.0      # 몸통 수평이어도 허벅지가 이 각도 이상 세로·무릎이 아래면 허리 굽힘(lying 아님)
+
+    window_sec: 2.0               # 시간 누적 창 (초). 프레임 수가 아니라 시간 → Pi 5fps·웹캠 14fps 에서 같은 기준
+    lying_ratio: 0.7              # 창의 70% 이상 누움이면 lying 확정
+    activity_sec: 1.5             # 움직임 판정 창 (초)
+    moving_thresh: 0.05           # 창 앞·뒤 절반 키포인트 중앙 위치 이동 / bbox 대각선. 정지 떨림 최대 0.025(시뮬), 흔들기 약 0.15
+    min_diag_px: 200.0            # 움직임 정규화의 최소 박스 대각선 (멀리 작은 사람의 떨림 억제)
+    odom_topic: /odom             # 움직임 판정에서 카메라 회전을 빼는 데 씀. 웹캠·녹화 영상이면 '' (보정 안 함)
+    camera_hfov: 0.942            # 카메라 수평 화각 rad (Pi 카메라 54°, 실물 실측 후 갱신)
+    stale_sec: 2.0                # 영상이 이만큼 끊기면 observation_quality=unavailable
+    dark_thresh: 35.0             # 영상 평균 밝기(0~255) 중앙값이 이보다 낮으면 unavailable(too_dark). 웹캠 조도별 측정으로 조정
+
+    timezone: Asia/Seoul
+    publish_annotated: true       # /vision/annotated/compressed
+    record_path: ''               # 예: ~/tb3_records/vision.mp4 (발표 자료용 녹화)
+    capture_topic: /vision/capture/compressed   # 사진 후보 (사람 확정 검출 프레임, 원본) → robot_node 가 골라 업로드
+    capture_max_fps: 3.0
+    capture_size: [640, 480]      # 명세 640x480 JPEG 품질 80
+    capture_quality: 80

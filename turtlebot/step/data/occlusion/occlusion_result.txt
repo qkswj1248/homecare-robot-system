@@ -1,0 +1,25 @@
+[   4.2s] 로봇 순찰 시작 OK
+[   5.0s] shelf 배치 (-0.6875, 0.35, 0.08) → OK
+[   5.9s] fixed_cam 배치 (-0.85, -0.85, 0.25) → OK
+[   7.0s] 고정 카메라 영상 수신 OK
+[   8.0s] === P1: 트인 바닥(대조군) (-0.45, -0.5)
+[   9.6s] 마네킹 lying_side (-0.45, -0.5) yaw=0.0 z=0.0 → OK
+[  17.7s] P1 고정 카메라 30장 저장
+[  62.9s] P1 end_emergency → completed None, mode=patrol event_id=None OK
+[  62.9s] P1 로봇 경로 A: person_found 27.6s evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'} capture_done={'total': 2, 'reason': 'some_angles_unsafe'}
+[  67.3s] === P2: 책장 뒤(몸 x 방향) (-0.7, 0.65)
+[  68.8s] 마네킹 lying_side (-0.7, 0.65) yaw=1.5707963267948966 z=0.0 → OK
+[  76.8s] P2 고정 카메라 30장 저장
+[  94.0s] P2 end_emergency → completed None, mode=patrol event_id=None OK
+[  94.0s] P2 로봇 경로 A: person_found 13.1s evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'} capture_done={'total': 1, 'reason': 'some_angles_unsafe'}
+[  99.0s] === P3: 책장 뒤(몸 y 방향) (-0.6, 0.65)
+[ 101.3s] 마네킹 lying_side (-0.6, 0.65) yaw=0.0 z=0.0 → OK
+[ 109.3s] P3 고정 카메라 30장 저장
+[ 148.8s] P3 end_emergency → completed None, mode=patrol event_id=None OK
+[ 148.8s] P3 로봇 경로 A: person_found 13.9s evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'} capture_done={'total': 1, 'reason': 'some_angles_unsafe'}
+[ 153.7s] === P4: 트인 바닥, 머리가 카메라 쪽 (-0.3, -0.65)
+[ 155.2s] 마네킹 lying_side (-0.3, -0.65) yaw=-1.2217304763960306 z=0.0 → OK
+[ 163.3s] P4 고정 카메라 30장 저장
+[ 235.8s] P4 end_emergency → completed None, mode=patrol event_id=None OK
+[ 235.8s] P4 로봇 경로 A: person_found 13.1s evidence={'posture': 'lying', 'surface': 'floor', 'activity': 'stationary', 'voice_response': 'unknown'} capture_done={'total': 2, 'reason': 'face_not_visible'}
+[ 242.2s] === 로봇 결과 {'P1': ('person_found', 27.6), 'P2': ('person_found', 13.1), 'P3': ('person_found', 13.9), 'P4': ('person_found', 13.1)}

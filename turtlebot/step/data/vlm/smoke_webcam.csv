@@ -1,0 +1,10 @@
+round,path,exp_person,exp_posture,person,posture,surface,occluded_by,look_from,latency,error
+0,TEAM_SHARED/mannequin_webcam_yolo/01_stand_50cm.jpg,yes,standing,yes,standing,unclear,none,none,1.41,
+0,TEAM_SHARED/mannequin_webcam_yolo/02_lying_side_headL_30cm.jpg,yes,lying,yes,lying,unclear,none,none,1.37,
+0,TEAM_SHARED/mannequin_webcam_yolo/03_lying_side_headL_50cm.jpg,yes,lying,yes,lying,unclear,none,none,1.33,
+0,TEAM_SHARED/mannequin_webcam_yolo/04_lying_side_headR_50cm.jpg,yes,lying,yes,lying,unclear,none,none,1.37,
+0,TEAM_SHARED/mannequin_webcam_yolo/05_lying_side_headL_70cm.jpg,yes,lying,yes,lying,unclear,none,none,1.37,
+0,TEAM_SHARED/mannequin_webcam_yolo/06_lying_diag45_50cm.jpg,yes,lying,yes,lying,unclear,none,none,1.38,
+0,TEAM_SHARED/mannequin_webcam_yolo/07_lying_headtoward_50cm.jpg,yes,lying,yes,lying,unclear,none,none,1.37,
+0,TEAM_SHARED/mannequin_webcam_yolo/08_lying_feettoward_50cm.jpg,yes,lying,yes,lying,unclear,none,none,1.39,
+0,TEAM_SHARED/mannequin_webcam_yolo/09_empty.jpg,no,,no,unclear,unclear,none,none,1.41,
